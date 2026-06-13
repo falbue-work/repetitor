@@ -9,7 +9,9 @@ from typing import Iterable
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
-CYRILLIC_QUESTION_REGEX = re.compile(r"^[а-яА-ЯёЁ\s\W]+$")
+CYRILLIC_QUESTION_REGEX = re.compile(r"^[а-яА-ЯёЁ\s.,!?;:()\-«»\"'…]+$")
+
+RESERVED_ROUTES = {"admin", "tutor-dashboard", "qa"}
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,18 @@ def is_cyrillic_question(text: str) -> bool:
     return bool(CYRILLIC_QUESTION_REGEX.fullmatch(text.strip()))
 
 
+def tutor_count_word(count: int) -> str:
+    last_two = count % 100
+    last_one = count % 10
+    if 11 <= last_two <= 14:
+        return "репетиторов"
+    if last_one == 1:
+        return "репетитор"
+    if 2 <= last_one <= 4:
+        return "репетитора"
+    return "репетиторов"
+
+
 @app.get("/")
 def get_home(host: str | None = Header(default=None)) -> dict:
     city = resolve_city(host)
@@ -165,7 +179,7 @@ def validate_question(payload: QuestionPayload) -> dict:
 
 @app.get("/{subject_slug}")
 def get_category(subject_slug: str, host: str | None = Header(default=None)) -> dict:
-    if subject_slug in {"admin", "tutor-dashboard", "qa"}:
+    if subject_slug in RESERVED_ROUTES:
         raise HTTPException(status_code=404, detail="Не найдено")
 
     city = resolve_city(host)
@@ -174,7 +188,7 @@ def get_category(subject_slug: str, host: str | None = Header(default=None)) -> 
     return {
         "subject": subject_slug,
         "city": city.name,
-        "seo_title": f"+{len(ranked)} репетитора по {subject_slug.capitalize()} в {city.name} онлайн. Подготовка к ОГЭ/ЕГЭ",
+        "seo_title": f"+{len(ranked)} {tutor_count_word(len(ranked))} по {subject_slug.capitalize()} в {city.name} онлайн. Подготовка к ОГЭ/ЕГЭ",
         "tutors": [
             {
                 "id": tutor.id,

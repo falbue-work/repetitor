@@ -9,6 +9,7 @@ from app.main import (
     rank_tutors,
     required_slot_cells,
     resolve_city,
+    tutor_count_word,
 )
 
 
@@ -92,6 +93,13 @@ class CoreLogicTests(unittest.TestCase):
     def test_cyrillic_validation(self) -> None:
         self.assertTrue(is_cyrillic_question("Как проходит урок?"))
         self.assertFalse(is_cyrillic_question("How are you?"))
+        self.assertFalse(is_cyrillic_question("Как проходит урок? 🧠"))
+
+    def test_tutor_count_word(self) -> None:
+        self.assertEqual(tutor_count_word(1), "репетитор")
+        self.assertEqual(tutor_count_word(2), "репетитора")
+        self.assertEqual(tutor_count_word(5), "репетиторов")
+        self.assertEqual(tutor_count_word(11), "репетиторов")
 
 
 if __name__ == "__main__":
