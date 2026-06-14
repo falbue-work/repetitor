@@ -9,7 +9,7 @@ services:
     volumes:
       - /data/databases/falbue/test/postgres:/var/lib/postgresql
     ports:
-      - "127.0.0.1:3900:5432"
+      - "127.0.0.1:5432:5432"
     networks:
       - db-net
   pgadmin:

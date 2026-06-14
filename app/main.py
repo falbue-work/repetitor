@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import create_db_and_tables
-from app.routers import users
+from app.routers import admin, users
 from app.services.auth import fastapi_users, auth_backend
 from app.schemas.users import UserRead, UserCreate, UserUpdate
 
@@ -26,7 +26,6 @@ def on_startup():
     create_db_and_tables()
 
 
-# --- Роуты fastapi-users (регистрация, логин, логаут) ---
 app.include_router(
     fastapi_users.get_auth_router(auth_backend),
     prefix="/api/auth/jwt",
@@ -45,5 +44,5 @@ app.include_router(
     tags=["users"],
 )
 
-# --- Твои кастомные роуты ---
 app.include_router(users.router, prefix="/api")
+app.include_router(admin.router, prefix="/api")

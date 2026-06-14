@@ -2,7 +2,7 @@ from sqlmodel import SQLModel
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy import create_engine
 import psycopg2
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
 from app import config, log_setup
 
 log = log_setup("DATABASE")
@@ -11,7 +11,18 @@ log = log_setup("DATABASE")
 def ensure_database_exists():
     """Создает базу данных, если она не существует"""
     parsed = urlparse(config.DATABASE_URL)
-    default_url = f"postgresql://{parsed.username}:{parsed.password}@{parsed.hostname}:{parsed.port}/postgres"
+
+    auth = ""
+    if parsed.username:
+        auth += unquote(parsed.username)
+        if parsed.password:
+            auth += f":{unquote(parsed.password)}"
+        auth += "@"
+
+    default_url = f"postgresql://{auth}{parsed.hostname}"
+    if parsed.port:
+        default_url += f":{parsed.port}"
+    default_url += "/postgres"
 
     try:
         conn = psycopg2.connect(default_url)
@@ -59,7 +70,6 @@ async_session_maker = async_sessionmaker(
     async_engine,
     class_=AsyncSession,
     expire_on_commit=False,
-    autocommit=False,
     autoflush=False,
 )
 
