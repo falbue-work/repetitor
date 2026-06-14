@@ -1,8 +1,10 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.database import create_db_and_tables
 from app.routers import users
-from fastapi.middleware.cors import CORSMiddleware
-from app.utils import config
+from app.services.auth import fastapi_users, auth_backend
+from app.schemas.users import UserRead, UserCreate, UserUpdate
 
 app = FastAPI(
     title="repetitor.my",
@@ -12,8 +14,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Ваш фронтенд или "*" для тестов
-    allow_credentials=True,  # ВАЖНО: разрешить отправку куки!
+    allow_origins=["*"],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -24,4 +26,24 @@ def on_startup():
     create_db_and_tables()
 
 
-app.include_router(users.router, prefix="api/")
+# --- Роуты fastapi-users (регистрация, логин, логаут) ---
+app.include_router(
+    fastapi_users.get_auth_router(auth_backend),
+    prefix="/api/auth/jwt",
+    tags=["auth"],
+)
+
+app.include_router(
+    fastapi_users.get_register_router(UserRead, UserCreate),
+    prefix="/api/auth",
+    tags=["auth"],
+)
+
+app.include_router(
+    fastapi_users.get_users_router(UserRead, UserUpdate),
+    prefix="/api/users",
+    tags=["users"],
+)
+
+# --- Твои кастомные роуты ---
+app.include_router(users.router, prefix="/api")

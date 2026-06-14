@@ -1,71 +1,81 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlmodel import Session, select
-from app.database import get_session
+# app/routers/users.py
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlmodel import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models import Users
-from app.models import Tutors
-from app.schemas.users import UserRead, UserUpdate, UserMeResponse, TutorProfileRead
-from app.dependencies.auth import get_current_user
+from app.schemas.users import UserRead, UserUpdateMe
+from app.services.auth import current_active_user
+from app.database import get_async_session
 
-router = APIRouter(prefix="/users", tags=["Users"])
+router = APIRouter(prefix="/users", tags=["users"])
 
 
-@router.get("/me", response_model=UserMeResponse)
-def get_current_user_profile(
-    user: Users = Depends(get_current_user), session: Session = Depends(get_session)
+def current_active_admin(user: Users = Depends(current_active_user)):
+    if user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Недостаточно прав для выполнения этого действия",
+        )
+    return user
+
+
+@router.get("/me/full", response_model=UserRead)
+async def get_my_full_profile(
+    user: Users = Depends(current_active_user),
+    session: AsyncSession = Depends(get_async_session),
 ):
-    statement = select(Tutors).where(Tutors.user_id == user.id)
-    tutor_profile = session.exec(statement).first()
-
-    return UserMeResponse(
-        id=user.id,
-        email=user.email,
-        phone=user.phone,
-        role=user.role,
-        created_at=user.created_at,
-        tutor_profile=TutorProfileRead.model_validate(tutor_profile)
-        if tutor_profile
-        else None,
-    )
+    statement = select(Users).where(Users.id == user.id)
+    result = await session.execute(statement)  # Используем execute вместо exec
+    full_user = result.scalar_one()  # Используем scalar_one вместо one
+    return full_user
 
 
 @router.patch("/me", response_model=UserRead)
-def update_current_user_profile(
-    user_update: UserUpdate,
-    user: Users = Depends(get_current_user),
-    session: Session = Depends(get_session),
+async def update_my_profile(
+    user_update: UserUpdateMe,
+    user: Users = Depends(current_active_user),
+    session: AsyncSession = Depends(get_async_session),
 ):
-    """
-    Обновление базовых данных пользователя.
-    """
-    # model_dump(exclude_unset=True) вернет только те поля, которые были переданы в запросе
     update_data = user_update.model_dump(exclude_unset=True)
 
-    if not update_data:
-        return user  # Нечего обновлять
-
-    for key, value in update_data.items():
-        setattr(user, key, value)
+    for field, value in update_data.items():
+        setattr(user, field, value)
 
     session.add(user)
-    session.commit()
-    session.refresh(user)
+    await session.commit()
+    await session.refresh(user)
 
     return user
 
 
-@router.get(
-    "/me/bookings", response_model=list
-)  # Здесь можно указать конкретную схему BookingRead
-def get_user_bookings(
-    user: Users = Depends(get_current_user), session: Session = Depends(get_session)
+@router.get("/{user_id}", response_model=UserRead)
+async def get_user_by_id(
+    user_id: int,
+    admin: Users = Depends(current_active_admin),
+    session: AsyncSession = Depends(get_async_session),
 ):
-    """
-    Получение списка записей текущего пользователя (как ученика).
-    """
-    from app.models import Bookings  # Импортируем внутри или сверху
+    statement = select(Users).where(Users.id == user_id)
+    result = await session.execute(statement)  # Используем execute
+    db_user = result.scalar_one_or_none()  # Используем scalar_one_or_none вместо first
 
-    statement = select(Bookings).where(Bookings.student_id == user.id)
-    bookings = session.exec(statement).all()
+    if not db_user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Пользователь не найден"
+        )
 
-    # Здесь рекомендуется преобразовать результаты в Pydantic схему через model_validate
-    return bookings
+    return db_user
+
+
+@router.get("/", response_model=list[UserRead])
+async def get_all_users(
+    skip: int = 0,
+    limit: int = 100,
+    admin: Users = Depends(current_active_admin),
+    session: AsyncSession = Depends(get_async_session),
+):
+    statement = select(Users).offset(skip).limit(limit)
+    result = await session.execute(statement)  # Используем execute
+    users = result.scalars().all()  # Используем scalars().all() вместо all
+
+    return users

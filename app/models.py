@@ -2,17 +2,16 @@ from datetime import datetime, date, time
 from enum import Enum
 from sqlmodel import SQLModel, Field, Relationship, Column
 from sqlalchemy import JSON, Enum as SAEnum
+from fastapi_users_db_sqlalchemy import SQLAlchemyBaseUserTable
 
 
-class Users(SQLModel, table=True):
-    id: int = Field(default=None, primary_key=True)
+class Users(SQLModel, SQLAlchemyBaseUserTable[int], table=True):
+    model_config = {"arbitrary_types_allowed": True}
+    phone: str | None = Field(default=None)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
     role: str = Field(
         default="user", description="Для проверки прав доступа (user, tutor, admin)"
     )
-
-    email: str | None = None
-    phone: str | None = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
 
     tutor_profile: "Tutors | None" = Relationship(back_populates="user")
     bookings: list["Bookings"] = Relationship(back_populates="student")

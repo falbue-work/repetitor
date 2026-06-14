@@ -12,20 +12,6 @@ services:
       - "127.0.0.1:3900:5432"
     networks:
       - db-net
-  id:
-    image: ghcr.io/falbue/id:0.1.0.2
-    env_file:
-      - .env
-    environment:
-      - IN_DOCKER=1
-    ports:
-      - "8000:8000"
-    restart: unless-stopped
-    networks:
-      - db-net
-    volumes:
-      - ./data:/data
-
   pgadmin:
     image: dpage/pgadmin4:latest
     restart: unless-stopped

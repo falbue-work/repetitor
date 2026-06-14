@@ -1,28 +1,37 @@
+# app/schemas/users.py
+from fastapi_users import schemas
+from sqlmodel import SQLModel
 from datetime import datetime
-from pydantic import BaseModel
+
+# --- Схемы для fastapi-users (встроенные роуты) ---
 
 
-class UserRead(BaseModel):
-    id: int
-    email: str | None = None
-    phone: str | None = None
+class UserRead(schemas.BaseUser[int]):
+    model_config = {"from_attributes": True, "arbitrary_types_allowed": True}
+
     role: str
+    phone: str | None = None
     created_at: datetime
 
 
-class UserUpdate(BaseModel):
-    email: str | None = None
+class UserCreate(schemas.BaseUserCreate):
+    model_config = {"from_attributes": True, "arbitrary_types_allowed": True}
+
+    role: str = "user"
     phone: str | None = None
 
 
-class TutorProfileRead(BaseModel):
-    id: int
-    fio: str
-    about_text: str | None = None
-    avatar_url: str | None = None
-    is_online: bool
-    rating: float
+class UserUpdate(schemas.BaseUserUpdate):
+    model_config = {"from_attributes": True, "arbitrary_types_allowed": True}
+
+    role: str | None = None
+    phone: str | None = None
 
 
-class UserMeResponse(UserRead):
-    tutor_profile: TutorProfileRead | None = None
+# --- Кастомная схема для твоего роута PATCH /users/me ---
+
+
+class UserUpdateMe(SQLModel):
+    model_config = {"from_attributes": True}
+
+    phone: str | None = None
