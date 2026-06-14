@@ -6,12 +6,11 @@ from fastapi_users_db_sqlalchemy import SQLAlchemyBaseUserTable
 
 
 class Users(SQLModel, SQLAlchemyBaseUserTable[int], table=True):
-    model_config = {"arbitrary_types_allowed": True}
-    phone: str | None = Field(default=None)
-    created_at: datetime = Field(default_factory=datetime.utcnow)
     role: str = Field(
         default="user", description="Для проверки прав доступа (user, tutor, admin)"
     )
+    phone: str | None = Field(default=None)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
 
     tutor_profile: "Tutors | None" = Relationship(back_populates="user")
     bookings: list["Bookings"] = Relationship(back_populates="student")
