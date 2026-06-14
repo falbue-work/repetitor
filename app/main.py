@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from app.database import create_db_and_tables
-from app.api import auth, tokens
+from app.routers import users
 from fastapi.middleware.cors import CORSMiddleware
-from backend.utils import config
+from app.utils import config
 
 app = FastAPI(
     title="repetitor.my",
@@ -19,7 +19,7 @@ app.add_middleware(
 )
 
 
-@app.lifespan("startup")
+@app.on_event("startup")
 def on_startup():
     create_db_and_tables()
 

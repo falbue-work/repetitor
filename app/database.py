@@ -1,7 +1,7 @@
 from sqlmodel import create_engine, SQLModel
 import psycopg2
 from urllib.parse import urlparse
-from backend import config, log_setup
+from app import config, log_setup
 
 log = log_setup("DATABASE")
 

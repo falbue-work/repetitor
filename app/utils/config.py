@@ -26,6 +26,41 @@ class ConfigSettings(BaseSettings):
         description="Путь к базе данных",
     )
 
+    SECRET_KEY: str = Field(
+        default="your-super-secret-key-change-in-production",
+        description="Секретный ключ",
+    )
+
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(
+        default=15,
+        description="Жизнь токена в минутах",
+    )
+
+    REFRESH_TOKEN_EXPIRE_DAYS: int = Field(
+        default=30,
+        description="Жизнь рефреш токена в днях",
+    )
+
+    SECURE_COOKIES: bool = Field(
+        default=True,
+        description="Включить в продакшене с HTTPS",
+    )
+
+    COOKIE_DOMAIN: str | None = Field(
+        default=None,
+        description="Для кросс-доменных куки",
+    )
+
+    PREFIX_AUTH: str = Field(
+        default="/api/auth",
+        description="Перфикс для роутов авторизации",
+    )
+
+    PREFIX_TOKENS: str = Field(
+        default="/api/tokens",
+        description="Перфикс для роутов c токенами",
+    )
+
 
 IN_DOCKER = os.getenv("IN_DOCKER", "").lower() in ("1", "true", "yes")
 env_path = Path(".env")

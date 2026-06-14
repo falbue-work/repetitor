@@ -1,5 +1,5 @@
-from backend.utils import config
-from backend.utils import logger
+from app.utils import config
+from app.utils import logger
 
 
 def log_setup(name):

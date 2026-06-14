@@ -1,8 +1,21 @@
 services:
+  db:
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: falbue
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: repetitor
+    volumes:
+      - /data/databases/falbue/test/postgres:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:3900:5432"
+    networks:
+      - db-net
   id:
     image: ghcr.io/falbue/id:0.1.0.2
-    # env_file:
-    #   - .env
+    env_file:
+      - .env
     environment:
       - IN_DOCKER=1
     ports:
@@ -12,17 +25,17 @@ services:
       - db-net
     volumes:
       - ./data:/data
-  db:
-    image: postgres:latest
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
     restart: unless-stopped
     environment:
-      POSTGRES_USER: falbue
-      POSTGRES_PASSWORD: 123
-      POSTGRES_DB: test_db
-    volumes:
-      - /data/databases/falbue/test/postgres:/var/lib/postgresql
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
     ports:
-      - "127.0.0.1:3900:5432"
+      - "8080:80"
     networks:
       - db-net
 

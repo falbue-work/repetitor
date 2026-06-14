@@ -1,0 +1,178 @@
+from datetime import datetime, date, time
+from enum import Enum
+from sqlmodel import SQLModel, Field, Relationship, Column
+from sqlalchemy import JSON, Enum as SAEnum
+
+
+class Users(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    role: str = Field(
+        default="user", description="Для проверки прав доступа (user, tutor, admin)"
+    )
+
+    email: str | None = None
+    phone: str | None = None
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+    tutor_profile: "Tutors | None" = Relationship(back_populates="user")
+    bookings: list["Bookings"] = Relationship(back_populates="student")
+
+
+class Cities(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
+    subdomain: str = Field(unique=True, index=True)
+    address: str | None = None
+    phone: str | None = None
+    meta_data: dict | None = Field(default=None, sa_column=Column(JSON))
+
+    tutors: list["Tutors"] = Relationship(back_populates="city")
+    fake_activities: list["FakeActivity"] = Relationship(back_populates="city")
+
+
+class Categories(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    slug: str = Field(unique=True, index=True)
+    name: str = Field(index=True)
+    default_price: float = Field(default=0.0)
+    meta_data: dict | None = Field(default=None, sa_column=Column(JSON))
+
+    tutor_subjects: list["TutorSubjects"] = Relationship(back_populates="category")
+    media_items: list["Media"] = Relationship(back_populates="subject")
+    bookings: list["Bookings"] = Relationship(back_populates="subject_category")
+
+
+class Grades(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    name: str = Field(unique=True)
+    tutor_grades: list["TutorGrades"] = Relationship(back_populates="grade")
+
+
+class Tutors(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+
+    user_id: int = Field(foreign_key="users.id", unique=True, index=True)
+    city_id: int = Field(foreign_key="cities.id", index=True)
+
+    fio: str = Field()
+    about_text: str | None = None
+    avatar_url: str | None = None
+    is_online: bool = Field(default=False, index=True)
+    rating: float = Field(default=0.0)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+    user: Users = Relationship(back_populates="tutor_profile")
+    city: Cities = Relationship(back_populates="tutors")
+    subjects: list["TutorSubjects"] = Relationship(back_populates="tutor")
+    grades: list["TutorGrades"] = Relationship(back_populates="tutor")
+    media: list["Media"] = Relationship(back_populates="tutor")
+    schedules: list["Schedules"] = Relationship(back_populates="tutor")
+    qa_items: list["QAItems"] = Relationship(back_populates="tutor")
+
+
+class TutorSubjects(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    tutor_id: int = Field(foreign_key="tutors.id", index=True)
+    category_id: int = Field(foreign_key="categories.id", index=True)
+    custom_price: float | None = Field(default=None)
+
+    tutor: Tutors = Relationship(back_populates="subjects")
+    category: Categories = Relationship(back_populates="tutor_subjects")
+
+
+class TutorGrades(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    tutor_id: int = Field(foreign_key="tutors.id", index=True)
+    grade_id: int = Field(foreign_key="grades.id", index=True)
+
+    tutor: Tutors = Relationship(back_populates="grades")
+    grade: Grades = Relationship(back_populates="tutor_grades")
+
+
+class MediaTypeEnum(str, Enum):
+    photo = "photo"
+    video = "video"
+
+
+class Media(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    tutor_id: int = Field(foreign_key="tutors.id", index=True)
+    url: str = Field()
+    type: MediaTypeEnum = Field(sa_column=Column(SAEnum(MediaTypeEnum)))
+    title: str = Field(default="Материал")
+    subject_id: int | None = Field(default=None, foreign_key="categories.id")
+    published_at: datetime = Field(default_factory=datetime.utcnow, index=True)
+
+    tutor: Tutors = Relationship(back_populates="media")
+    subject: Categories | None = Relationship(back_populates="media_items")
+
+
+class ScheduleStatusEnum(str, Enum):
+    free = "free"
+    booked = "booked"
+    blocked = "blocked"
+
+
+class Schedules(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    tutor_id: int = Field(foreign_key="tutors.id", index=True)
+    date: date = Field(index=True)
+    start_time: time = Field()
+    end_time: time = Field()
+
+    status: ScheduleStatusEnum = Field(
+        default=ScheduleStatusEnum.free,
+        sa_column=Column(
+            SAEnum(ScheduleStatusEnum, name="schedule_status_enum", native_enum=True),
+            index=True,
+        ),
+    )
+
+    tutor: Tutors = Relationship(back_populates="schedules")
+    booking: "Bookings | None" = Relationship(back_populates="schedule")
+
+
+class Bookings(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    schedule_id: int = Field(foreign_key="schedules.id", unique=True, index=True)
+
+    student_id: int | None = Field(default=None, foreign_key="users.id", index=True)
+    guest_name: str | None = Field(default=None, max_length=100)
+
+    subject_id: int = Field(foreign_key="categories.id")
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+    schedule: Schedules = Relationship(back_populates="booking")
+    student: Users | None = Relationship(back_populates="bookings")
+    subject_category: Categories = Relationship(back_populates="bookings")
+
+
+class QAItems(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    tutor_id: int = Field(foreign_key="tutors.id", index=True)
+    category_id: int | None = Field(default=None, foreign_key="categories.id")
+
+    question_text: str = Field()
+    answer_text: str | None = None
+
+    question_published_at: datetime = Field(default_factory=datetime.utcnow)
+    answer_published_at: datetime | None = None
+
+    tutor: Tutors = Relationship(back_populates="qa_items")
+
+
+class ActionTypeEnum(str, Enum):
+    registered = "Записался"
+    viewed_profile = "Посмотрел анкету"
+    searching = "Ищет репетитора"
+    browsing = "Просматривает предмет"
+
+
+class FakeActivity(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    city_id: int = Field(foreign_key="cities.id", index=True)
+    action_type: ActionTypeEnum = Field(sa_column=Column(SAEnum(ActionTypeEnum)))
+    generated_name: str = Field()
+    created_at: datetime = Field(default_factory=datetime.utcnow, index=True)
+
+    city: Cities = Relationship(back_populates="fake_activities")

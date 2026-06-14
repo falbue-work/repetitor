@@ -1,3 +1,4 @@
 .env
 .vscode/
 pycache/
+__pycache__/
