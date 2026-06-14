@@ -2,7 +2,18 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import create_db_and_tables
-from app.routers import admin, users
+from app.routers import (
+    admin,
+    schedules,
+    tutors,
+    users,
+    bookings,
+    categories,
+    cities,
+    fake_activity,
+    media,
+    qa,
+)
 from app.services.auth import fastapi_users, auth_backend
 from app.schemas.users import UserRead, UserCreate, UserUpdate
 
@@ -46,3 +57,11 @@ app.include_router(
 
 app.include_router(users.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")
+app.include_router(bookings.router, prefix="/api")
+app.include_router(categories.router, prefix="/api")
+app.include_router(cities.router, prefix="/api")
+app.include_router(fake_activity.router, prefix="/api")
+app.include_router(media.router, prefix="/api")
+app.include_router(qa.router, prefix="/api")
+app.include_router(schedules.router, prefix="/api")
+app.include_router(tutors.router, prefix="/api")
