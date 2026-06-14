@@ -1,5 +1,5 @@
 from fastapi_users import schemas
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel
 from datetime import datetime
 
 
