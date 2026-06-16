@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from psycopg2 import IntegrityError
 from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Cities, Users

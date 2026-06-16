@@ -3,7 +3,7 @@ from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from datetime import datetime, timezone
 import re
-from app.models import QAItems, Tutors, Users
+from app.models import QAItems, Users
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
@@ -19,7 +19,7 @@ async def get_tutor_qa(
     stmt = (
         select(QAItems)
         .where(QAItems.tutor_id == tutor_id)
-        .order_by(QAItems.question_published_at.desc())
+        .order_by(QAItems.question_published_at.desc())  # type: ignore
     )
     result = await session.execute(stmt)
     return list(result.scalars().all())

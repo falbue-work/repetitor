@@ -36,8 +36,8 @@ async def search_tutors(
 
     # Алгоритм ранжирования: Онлайн > Рейтинг > Свежесть
     stmt = stmt.order_by(
-        Tutors.is_online.desc(),
-        Tutors.rating.desc(),
+        Tutors.is_online.desc(),  # type: ignore
+        Tutors.rating.desc(),  # type: ignore
         Tutors.created_at.desc(),  # pyright: ignore[reportAttributeAccessIssue]
     ).distinct()
 

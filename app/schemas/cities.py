@@ -1,6 +1,4 @@
-from fastapi_users import schemas
 from sqlmodel import SQLModel
-from datetime import datetime
 
 
 class CityCreate(SQLModel):

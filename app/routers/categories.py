@@ -5,7 +5,7 @@ from app.models import Categories, Users
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
-router = APIRouter(prefix="/categories", tags=["categories"])
+router = APIRouter(prefix="/categories", tags=["Бронирование"])
 
 
 def get_admin(user: Users = Depends(current_active_user)):
