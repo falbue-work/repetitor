@@ -19,24 +19,6 @@ def current_active_admin(user: Users = Depends(current_active_user)):
     return user
 
 
-@router.get("/{user_id}", response_model=UserRead)
-async def get_user_by_id(
-    user_id: int,
-    admin: Users = Depends(current_active_admin),
-    session: AsyncSession = Depends(get_async_session),
-):
-    statement = select(Users).where(Users.id == user_id)
-    result = await session.execute(statement)
-    db_user = result.scalar_one_or_none()
-
-    if not db_user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Пользователь не найден"
-        )
-
-    return db_user
-
-
 @router.get("/", response_model=list[UserRead])
 async def get_all_users(
     skip: int = 0,

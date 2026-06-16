@@ -80,13 +80,14 @@ class Tutors(SQLModel, table=True):
 
 class Users(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
-
+    first_name: str | None = Field(default=None, max_length=255)
+    last_name: str | None = Field(default=None, max_length=255, description="Фамилия")
+    patronymic: str | None = Field(default=None, max_length=255, description="Отчество")
     email: str = Field(unique=True, index=True, nullable=False, max_length=320)
     hashed_password: str = Field(nullable=False, max_length=1024)
     is_active: bool = Field(default=True, sa_column=Column(Boolean, nullable=False))
     is_superuser: bool = Field(default=False, sa_column=Column(Boolean, nullable=False))
     is_verified: bool = Field(default=False, sa_column=Column(Boolean, nullable=False))
-
     role: str = Field(
         default="user", description="Для проверки прав доступа (user, tutor, admin)"
     )
