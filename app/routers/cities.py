@@ -1,11 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from psycopg2 import IntegrityError
 from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Cities, Users
 from app.database import get_async_session
 from app.services.auth import current_active_user
+from app.schemas.cities import CityCreate
 
-router = APIRouter(prefix="/cities", tags=["cities"])
+router = APIRouter(prefix="/cities", tags=["Города"])
 
 
 def get_admin(user: Users = Depends(current_active_user)):
@@ -16,13 +18,15 @@ def get_admin(user: Users = Depends(current_active_user)):
     return user
 
 
-@router.get("/", response_model=list[Cities])
+@router.get("/", response_model=list[Cities], summary="Список городов")
 async def get_cities(session: AsyncSession = Depends(get_async_session)):
     result = await session.execute(select(Cities).order_by(Cities.name))
     return list(result.scalars().all())
 
 
-@router.get("/{city_id}", response_model=Cities)
+@router.get(
+    "/{city_id}", response_model=Cities, summary="Получение данных нужного города"
+)
 async def get_city(city_id: int, session: AsyncSession = Depends(get_async_session)):
     result = await session.execute(select(Cities).where(Cities.id == city_id))
     city = result.scalar_one_or_none()
@@ -31,19 +35,48 @@ async def get_city(city_id: int, session: AsyncSession = Depends(get_async_sessi
     return city
 
 
-@router.post("/", response_model=Cities, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/",
+    response_model=Cities,
+    status_code=status.HTTP_201_CREATED,
+    summary="Создание города",
+    description="Добавление города в базу данных. Только администратор",
+)
 async def create_city(
-    city: Cities,
+    city_data: CityCreate,
     admin: Users = Depends(get_admin),
     session: AsyncSession = Depends(get_async_session),
 ):
-    session.add(city)
-    await session.commit()
-    await session.refresh(city)
-    return city
+    db_city = Cities.model_validate(city_data)
+    try:
+        session.add(db_city)
+        await session.commit()
+        await session.refresh(db_city)
+        return city_data
+    except Exception as e:
+        await session.rollback()
+
+        error_msg = str(e)
+        if "ix_cities_subdomain" in error_msg or "subdomain" in error_msg:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Город с поддоменом '{city_data.subdomain}' уже существует",
+            )
+        elif "ix_cities_name" in error_msg or "name" in error_msg:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Город с именем '{city_data.name}' уже существует",
+            )
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Нарушение уникальности данных. Возможно, город с такими параметрами уже существует",
+            )
 
 
-@router.patch("/{city_id}", response_model=Cities)
+@router.put(
+    "/{city_id}", response_model=Cities, summary="Изменение данных выбранного города"
+)
 async def update_city(
     city_id: int,
     data: dict,
@@ -63,7 +96,12 @@ async def update_city(
     return db_city
 
 
-@router.delete("/{city_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{city_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Удаление города",
+    description="Удаление города из базы. Только администратор",
+)
 async def delete_city(
     city_id: int,
     admin: Users = Depends(get_admin),

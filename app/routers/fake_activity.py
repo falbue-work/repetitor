@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import FakeActivity
 from app.database import get_async_session
 
-router = APIRouter(prefix="/fake-activity", tags=["activity"])
+router = APIRouter(prefix="/fake-activity", tags=["Активность"])
 
 
 @router.get("/", response_model=list[FakeActivity])

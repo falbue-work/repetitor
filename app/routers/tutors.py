@@ -5,7 +5,7 @@ from app.models import Tutors, Users, TutorSubjects, TutorGrades
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
-router = APIRouter(prefix="/tutors", tags=["tutors"])
+router = APIRouter(prefix="/tutors", tags=["Репетиторы"])
 
 
 def get_admin(user: Users = Depends(current_active_user)):
@@ -16,7 +16,7 @@ def get_admin(user: Users = Depends(current_active_user)):
     return user
 
 
-@router.get("/", response_model=list[Tutors])
+@router.get("/", response_model=list[Tutors], summary="Поиск репетитора")
 async def search_tutors(
     city_id: int | None = Query(None, description="ID города"),
     category_id: int | None = Query(None, description="ID предмета"),
@@ -45,7 +45,12 @@ async def search_tutors(
     return list(result.scalars().all())
 
 
-@router.get("/tut-{tutor_id}", response_model=Tutors)
+@router.get(
+    "/{tutor_id}",
+    response_model=Tutors,
+    summary="Данные репетитора",
+    description="Гости не могут видеть телефон",
+)
 async def get_tutor_profile(
     tutor_id: int, session: AsyncSession = Depends(get_async_session)
 ):
@@ -56,7 +61,7 @@ async def get_tutor_profile(
     return tutor
 
 
-@router.patch("/me", response_model=Tutors)
+@router.patch("/me", response_model=Tutors, summary="Обновление профиля")
 async def update_my_tutor_profile(
     data: dict,
     user: Users = Depends(current_active_user),
@@ -79,7 +84,11 @@ async def update_my_tutor_profile(
     return tutor
 
 
-@router.patch("/{tutor_id}", response_model=Tutors)
+@router.put(
+    "/{tutor_id}",
+    response_model=Tutors,
+    summary="Обновление профиля администратором",
+)
 async def admin_update_tutor(
     tutor_id: int,
     data: dict,
@@ -99,7 +108,9 @@ async def admin_update_tutor(
     return tutor
 
 
-@router.delete("/{tutor_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{tutor_id}", status_code=status.HTTP_204_NO_CONTENT, summary="Удаление профиля"
+)
 async def admin_delete_tutor(
     tutor_id: int,
     admin: Users = Depends(get_admin),

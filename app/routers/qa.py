@@ -7,7 +7,7 @@ from app.models import QAItems, Tutors, Users
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
-router = APIRouter(prefix="/qa", tags=["qa"])
+router = APIRouter(prefix="/qa", tags=["Вопросы"])
 
 CYRILLIC_PATTERN = re.compile(r"^[а-яА-ЯёЁ\s\W]+$")
 

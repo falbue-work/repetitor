@@ -7,7 +7,7 @@ from app.schemas.users import UserRead
 from app.services.auth import current_active_user
 from app.database import get_async_session
 
-router = APIRouter(prefix="/admin/users", tags=["admin"])
+router = APIRouter(prefix="/admin/users", tags=["Администратор"])
 
 
 def current_active_admin(user: Users = Depends(current_active_user)):
@@ -19,7 +19,12 @@ def current_active_admin(user: Users = Depends(current_active_user)):
     return user
 
 
-@router.get("/", response_model=list[UserRead])
+@router.get(
+    "/",
+    response_model=list[UserRead],
+    summary="Список пользователей",
+    description="Полный список пользователей с пагинацией",
+)
 async def get_all_users(
     skip: int = 0,
     limit: int = 100,
