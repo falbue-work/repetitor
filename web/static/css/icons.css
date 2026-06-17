@@ -1,0 +1,26 @@
+.material-symbols-rounded {
+    font-size: var(--h4) !important;
+}
+
+.material-symbols-rounded.accent {
+    color: var(--accent)
+}
+
+.material-symbols-rounded.ghost {
+    color: var(--pale-sky);
+    background-color: color-mix(in srgb, var(--pale-sky) 20%, transparent);
+    padding: 8px;
+    border-radius: calc(var(--border-radius)/1.5);
+}
+
+.material-symbols-rounded.active {
+    color: var(--pale-sky);
+}
+
+.material-symbols-rounded.accent2 {
+    font-size: var(--h3) !important;
+    background: var(--button);
+    padding: 12px;
+    border-radius: var(--border-radius);
+    color: var(--white);
+}

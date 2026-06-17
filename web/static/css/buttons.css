@@ -1,0 +1,24 @@
+button {
+    background: var(--button);
+    border-radius: calc(var(--border-radius)/1.2);
+    color: var(--white);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    gap: var(--gap);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.ghost {
+    background-color: var(--feta);
+    border: 1px solid var(--ice-cold);
+    color: var(--green-haze) !important;
+    background: none;
+}
+
+button>i.material-symbols-rounded {
+    font-size: var(--h3) !important;
+}

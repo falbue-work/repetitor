@@ -1,0 +1,26 @@
+div:has(span) {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+}
+
+hr.vertical {
+    width: 1px;
+    min-height: 20px;
+    background-color: #E5E7EB;
+    border: none;
+    display: inline-block;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: var(--gap);
+    flex-wrap: wrap;
+}
+
+nav>:has(button) {
+    width: auto;
+}

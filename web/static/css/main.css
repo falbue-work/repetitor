@@ -1,5 +1,10 @@
 @import url("layout/body.css");
 @import url("layout/header.css");
+@import url("sections.css");
+@import url("fonts.css");
+@import url("icons.css");
+@import url("buttons.css");
+@import url("inputs.css");
 
 :root,
 :host {
@@ -16,12 +21,48 @@
 }
 
 :root {
-    --scandal: linear-gradient(160deg, rgb(240, 253, 244) 0%, rgb(236, 253, 245) 40%, rgb(248, 250, 252) 100%);
+    --scandal-gradient: linear-gradient(160deg, rgb(240, 253, 244) 0%, rgb(236, 253, 245) 40%, rgb(248, 250, 252) 100%);
+    --button: linear-gradient(160deg, #16A34A, #059669);
+    --ebony: #101828;
 
+    --green-haze: #00A63E;
+    --feta: #F0FDF4;
+    --ice-cold: #B9F8CF;
+    --scandal: #DCFCE7;
+    --pale-sky: #6A7282;
+    --athens-gray: E5E7EB;
     --white: #fff;
-    --max-width: 1336px;
 
+    --text-color: var(--ebony);
+    --text-secondary: var(--pale-sky);
+    --accent: var(--green-haze);
+
+    --max-width: 1400px;
     --border-radius: 16px;
+    --border-color: var(--athens-gray);
+    --gap: 8px;
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
 
-    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1)
+    --active-shadow: 0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
+
+    --h1: clamp(2rem, 8vw, 2.5rem);
+    --h2: clamp(1.125rem, 5vw, 2rem);
+    --h3: clamp(1.125rem, 4.5vw, 1.5rem);
+    --h4: clamp(1rem, 4vw, 1rem);
+    --h5: clamp(0.875rem, 3vw, 0.875rem);
+    --h6: clamp(0.65rem, 2.5vw, 0.65rem);
+    --p: clamp(0.875rem, 3vw, 1rem);
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
 }
