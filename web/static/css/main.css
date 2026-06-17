@@ -1,5 +1,27 @@
+@import url("layout/body.css");
+@import url("layout/header.css");
+
 :root,
 :host {
     --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+:root {
+    --scandal: linear-gradient(160deg, rgb(240, 253, 244) 0%, rgb(236, 253, 245) 40%, rgb(248, 250, 252) 100%);
+
+    --white: #fff;
+    --max-width: 1336px;
+
+    --border-radius: 16px;
+
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1)
 }
