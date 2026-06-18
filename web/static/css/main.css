@@ -1,6 +1,7 @@
 @import url("layout/body.css");
 @import url("layout/header.css");
 @import url("layout/footer.css");
+@import url("layout/cards.css");
 @import url("sections.css");
 @import url("fonts.css");
 @import url("icons.css");
@@ -25,6 +26,7 @@
 
 :root {
     --scandal-gradient: linear-gradient(160deg, rgb(240, 253, 244) 0%, rgb(236, 253, 245) 40%, rgb(248, 250, 252) 100%);
+    --feta-gradient: linear-gradient(135deg, rgb(220, 252, 231), rgb(167, 243, 208));
     --button: linear-gradient(160deg, #16A34A, #059669);
     --ebony: #101828;
 
@@ -42,7 +44,7 @@
 
     --max-width: 1400px;
     --border-radius: 16px;
-    --border-color: var(--athens-gray);
+    --border-color: var(--scandal);
     --border-color-active: var(--ice-cold);
     --gap: 8px;
     --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);

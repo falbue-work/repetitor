@@ -5,6 +5,7 @@ h1 {
 
 h2 {
     font-size: var(--h2);
+    font-weight: 800;
 }
 
 h3 {

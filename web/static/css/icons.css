@@ -1,7 +1,3 @@
-.material-symbols-rounded {
-    font-size: var(--h4) !important;
-}
-
 .material-symbols-rounded.accent {
     color: var(--accent)
 }
@@ -39,4 +35,11 @@ a i {
     justify-content: center;
     vertical-align: middle;
     margin-right: var(--gap);
+}
+
+.material-symbols-rounded.accent3 {
+    color: var(--accent);
+    background: var(--feta-gradient);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
 }
