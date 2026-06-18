@@ -1,5 +1,4 @@
 html>body {
-    box-sizing: border-box;
     margin: 0 auto;
     min-height: 100vh;
     max-width: var(--max-width);
@@ -14,14 +13,8 @@ html>body {
 body>main {
     margin: 0 auto;
     width: 100%;
-    min-height: var(--vh);
-    box-sizing: border-box;
+    min-height: 80vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-}
-
-body>header~main {
-    padding-top: 60px !important;
-    min-height: calc(var(--vh) - 60px);
 }

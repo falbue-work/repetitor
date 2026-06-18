@@ -1,15 +1,29 @@
-div:has(span) {
+div:has(span),
+a:has(div) {
     display: flex;
     align-items: center;
     gap: var(--gap);
 }
 
+hr {
+    height: 1px;
+    background-color: var(--text-secondary) !important;
+    border: none;
+    width: 100%;
+    margin: var(--gap) 0;
+}
+
 hr.vertical {
-    width: 1px;
     min-height: 20px;
-    background-color: #E5E7EB;
     border: none;
     display: inline-block;
+    width: 1px;
+}
+
+
+header>nav {
+    flex: 1;
+    width: 100%;
 }
 
 nav {
@@ -23,4 +37,33 @@ nav {
 
 nav>:has(button) {
     width: auto;
+}
+
+section>header {
+    width: 100%;
+    margin-bottom: 16px;
+
+}
+
+header>nav {
+    gap: calc(var(--gap)*4);
+}
+
+section.block {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+}
+
+section:has(> section:nth-child(2):last-child) {
+    display: flex;
+    gap: calc(var(--gap)*4);
+}
+
+section:has(> section:nth-child(2):last-child)>section:nth-child(2) {
+    flex: 1;
+}
+
+section:has(> section:nth-child(2):last-child)>section:nth-child(1) {
+    flex: 3;
 }

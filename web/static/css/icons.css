@@ -24,3 +24,19 @@
     border-radius: var(--border-radius);
     color: var(--white);
 }
+
+i.material-symbols-rounded,
+span.material-symbols-rounded {
+    font-size: 1.4rem !important;
+}
+
+h4 i,
+h3 i,
+h4 span,
+a i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin-right: var(--gap);
+}

@@ -1,0 +1,45 @@
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+    background-color: var(--white);
+    box-shadow: var(--active-shadow);
+}
+
+form>header {
+    display: flex;
+    margin-bottom: calc(var(--gap)*3);
+}
+
+form>header>nav>* {
+    flex: 1;
+    width: 50%;
+}
+
+form>div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: calc(var(--gap)*2);
+}
+
+form div:has(label) {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+form label {
+    font-size: var(--h5);
+}
+
+form button[type="submit"] {
+    width: 100%;
+}
+
+form input {
+    width: 100%;
+}

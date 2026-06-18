@@ -1,0 +1,68 @@
+button,
+a:not(:has(div, i)) {
+    background: var(--button);
+    border-radius: calc(var(--border-radius)/1.2);
+    color: var(--white);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    gap: var(--gap);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    text-decoration: none;
+}
+
+button.ghost,
+a:not(:has(div, i)).ghost {
+    background-color: var(--feta);
+    border: 1px solid var(--border-color-active);
+    color: var(--green-haze) !important;
+    background: none;
+}
+
+button>i.material-symbols-rounded,
+a:not(:has(div, i))>i.material-symbols-rounded {
+    font-size: var(--h3) !important;
+}
+
+button:hover,
+a:not(:has(div, i)):hover {
+    transform: scale(1.05);
+    box-shadow: var(--active-shadow);
+}
+
+button.ghost:hover,
+a:not(:has(div, i)).ghost:hover {
+    transform: none;
+    box-shadow: none;
+    background-color: var(--border-color-active);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: 0.2s ease-in-out;
+}
+
+a.accent {
+    color: var(--accent)
+}
+
+.link {
+    background: none;
+    text-align: left;
+    font-size: var(--h5);
+    justify-content: start;
+    padding: calc(var(--padding)/5) 0;
+
+}
+
+.link:hover,
+.link:hover>* {
+    transform: scale(1);
+    box-shadow: none;
+    color: var(--accent) !important;
+}

@@ -14,6 +14,7 @@ h3 {
 h4 {
     font-size: var(--h4);
     font-weight: 400;
+    line-height: 1.6;
 }
 
 h5 {
@@ -39,8 +40,7 @@ h5,
 h6,
 p {
     color: var(--text-color);
-    line-height: 1;
-    display: inline-block;
+    gap: var(--gap);
 }
 
 .ghost {
@@ -87,63 +87,14 @@ p .accent {
     color: var(--accent);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --code-color: var(--soft-purple);
-        --code-color-bg: var(--light-lavender);
-    }
+h1 .accent2,
+h2 .accent2,
+h3 .accent2,
+h4 .accent2,
+h5 .accent2,
+h6 .accent2,
+p .accent2 {
+    color: var(--accent);
+    background: var(--scandal-gradient);
+    border-radius: calc(var(--border-radius)/2);
 }
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --code-color: var(--soft-purple);
-        --code-color-bg: var(--deep-indigo);
-    }
-
-}
-
-:not(pre)>code {
-    font-family: 'Myna', 'Ubuntu Mono', monospace !important;
-    border-radius: 4px;
-    background-color: var(--code-color-bg);
-    font-size: var(--h4);
-    color: var(--code-color);
-    font-weight: 600;
-    padding: 4px 6px;
-    display: inline-block;
-}
-
-/* код */
-
-pre>code {
-    border-radius: var(--br);
-    font-family: 'Myna', 'Ubuntu Mono', monospace !important;
-    font-size: 14px !important;
-    line-height: 1.2;
-}
-
-@media (max-width: 768px) {
-    pre>code {
-        font-size: 12px !important;
-    }
-}
-
-.code-block>pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    width: 100%;
-}
-
-code>span {
-    font-family: Myna, monospace;
-}
-
-@font-face {
-    font-family: 'Myna';
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-/*  */
