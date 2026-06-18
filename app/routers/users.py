@@ -7,7 +7,7 @@ from app.schemas.users import UserRead, UserUpdateMe
 from app.services.auth import current_active_user
 from app.database import get_async_session
 
-router = APIRouter(prefix="/users", tags=["Пользователи"])
+router = APIRouter()
 
 
 @router.get(

@@ -7,7 +7,7 @@ from app.schemas.users import UserRead
 from app.services.auth import current_active_user
 from app.database import get_async_session
 
-router = APIRouter(prefix="/admin/users", tags=["Администратор"])
+router = APIRouter()
 
 
 def current_active_admin(user: Users = Depends(current_active_user)):

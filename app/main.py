@@ -16,6 +16,7 @@ from app.routers import (
 )
 from app.services.auth import fastapi_users, auth_backend
 from app.schemas.users import UserRead, UserCreate, UserUpdate
+from app.utils.config import config
 
 app = FastAPI(
     title="repetitor.my",
@@ -39,29 +40,45 @@ def on_startup():
 
 app.include_router(
     fastapi_users.get_auth_router(auth_backend),
-    prefix="/api/auth/jwt",
+    prefix=f"{config.API_PREFIX}/auth/jwt",
     tags=["auth"],
 )
 
 app.include_router(
     fastapi_users.get_register_router(UserRead, UserCreate),
-    prefix="/api/auth",
+    prefix=f"{config.API_PREFIX}/auth",
     tags=["auth"],
 )
 
 app.include_router(
     fastapi_users.get_users_router(UserRead, UserUpdate),
-    prefix="/api/users",
+    prefix=f"{config.API_PREFIX}/users",
     tags=["Пользователи"],
 )
 
-app.include_router(users.router)
-app.include_router(admin.router)
-app.include_router(bookings.router)
-app.include_router(categories.router)
-app.include_router(cities.router)
-app.include_router(fake_activity.router)
-app.include_router(media.router)
-app.include_router(qa.router)
-app.include_router(schedules.router)
-app.include_router(tutors.router)
+app.include_router(
+    users.router, prefix=f"{config.API_PREFIX}/users", tags=["Пользователи"]
+)
+app.include_router(admin.router, prefix=f"{config.API_PREFIX}/admin", tags=["Админ"])
+app.include_router(
+    bookings.router, prefix=f"{config.API_PREFIX}/bookings", tags=["Бронирования"]
+)
+app.include_router(
+    categories.router, prefix=f"{config.API_PREFIX}/categories", tags=["Категории"]
+)
+app.include_router(cities.router, prefix=f"{config.API_PREFIX}/cities", tags=["Города"])
+app.include_router(
+    fake_activity.router,
+    prefix=f"{config.API_PREFIX}/fake-activity",
+    tags=["Фейковая активность"],
+)
+app.include_router(media.router, prefix=f"{config.API_PREFIX}/media", tags=["Медиа"])
+app.include_router(
+    qa.router, prefix=f"{config.API_PREFIX}/qa", tags=["Вопросы и ответы"]
+)
+app.include_router(
+    schedules.router, prefix=f"{config.API_PREFIX}/schedules", tags=["Расписания"]
+)
+app.include_router(
+    tutors.router, prefix=f"{config.API_PREFIX}/tutors", tags=["Репетиторы"]
+)

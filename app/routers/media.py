@@ -5,7 +5,7 @@ from app.models import Media, Tutors, Users
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
-router = APIRouter(prefix="/media", tags=["Медиа"])
+router = APIRouter()
 
 
 @router.get("/tutor/{tutor_id}", response_model=list[Media])

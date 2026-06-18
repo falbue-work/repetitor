@@ -6,7 +6,7 @@ from app.database import get_async_session
 from app.services.auth import current_active_user
 from app.schemas.cities import CityCreate
 
-router = APIRouter(prefix="/cities", tags=["Города"])
+router = APIRouter()
 
 
 def get_admin(user: Users = Depends(current_active_user)):

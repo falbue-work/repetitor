@@ -11,6 +11,11 @@ class ConfigSettings(BaseSettings):
         extra="ignore",  # игнорировать лишние переменные
     )
 
+    API_PREFIX: str = Field(
+        default="/api",
+        description="Префикс для всех API роутов",
+    )
+
     LOG_PATH: str = Field(
         default="logs/",
         description="Папка для хранения логов",

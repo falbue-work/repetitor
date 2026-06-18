@@ -6,7 +6,7 @@ from app.models import Bookings, Schedules, Users, ScheduleStatusEnum
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
-router = APIRouter(prefix="/bookings", tags=["Бронирование"])
+router = APIRouter()
 
 
 @router.post("/", response_model=Bookings, status_code=status.HTTP_201_CREATED)

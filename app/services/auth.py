@@ -51,7 +51,7 @@ def get_jwt_strategy() -> JWTStrategy:
     return JWTStrategy(secret=SECRET, lifetime_seconds=3600)
 
 
-bearer_transport = BearerTransport(tokenUrl="api/auth/jwt/login")
+bearer_transport = BearerTransport(tokenUrl=f"{config.API_PREFIX}/auth/jwt/login")
 
 auth_backend = AuthenticationBackend(
     name="jwt",

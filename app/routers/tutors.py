@@ -5,7 +5,7 @@ from app.models import Tutors, Users, TutorSubjects, TutorGrades
 from app.database import get_async_session
 from app.services.auth import current_active_user
 
-router = APIRouter(prefix="/tutors", tags=["Репетиторы"])
+router = APIRouter()
 
 
 def get_admin(user: Users = Depends(current_active_user)):

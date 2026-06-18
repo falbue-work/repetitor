@@ -6,7 +6,7 @@ from app.database import get_async_session
 from app.services.auth import current_active_user
 from datetime import date
 
-router = APIRouter(prefix="/schedules", tags=["Расписание"])
+router = APIRouter()
 
 
 @router.get("/me", response_model=list[Schedules])
