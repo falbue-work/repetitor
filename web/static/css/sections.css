@@ -75,3 +75,39 @@ section.center>header {
     align-items: center;
     gap: var(--gap);
 }
+
+section.placeholder {
+    display: flex;
+    background: var(--button);
+    padding: calc(var(--padding)*2);
+    border-radius: var(--border-radius);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--gap)*2);
+    margin-bottom: calc(var(--gap)*4);
+    max-width: 500px;
+
+}
+
+section.placeholder>header {
+    margin-bottom: 0;
+}
+
+section.placeholder *:not(h3) {
+    color: var(--ice-cold) !important;
+}
+
+section.placeholder h3 {
+    color: var(--white) !important;
+}
+
+section.placeholder span {
+    font-size: var(--h2) !important;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--white) !important;
+    padding: calc(var(--padding)/2);
+    border-radius: var(--border-radius);
+
+
+}

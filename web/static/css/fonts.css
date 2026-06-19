@@ -41,7 +41,6 @@ h5,
 h6,
 p {
     color: var(--text-color);
-    gap: var(--gap);
 }
 
 .ghost {

@@ -26,15 +26,13 @@ span.material-symbols-rounded {
     font-size: 1.4rem !important;
 }
 
-h4 i,
-h3 i,
-h4 span,
-a i {
+
+*:has(> i) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     vertical-align: middle;
-    margin-right: var(--gap);
+    gap: var(--gap);
 }
 
 .material-symbols-rounded.accent3 {

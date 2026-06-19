@@ -8,3 +8,6 @@ fastapi/
 
 alembic/
 alembic.ini
+
+fiveserver.config.js
+.cache/

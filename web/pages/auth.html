@@ -8,39 +8,54 @@
         <header>
             <a href="/" class="accent"><i class="material-symbols-rounded accent">arrow_left_alt</i>На главную</a>
         </header>
+        <section class="placeholder">
+            <header>
+                <div>
+                    <span class="material-symbols-rounded">book</span>
+                    <div>
+                        <h3>Кабинет ученика</h3>
+                        <h5>repetitor.my</h5>
+                    </div>
+                </div>
+            </header>
+            <h5>
+                Войдите, чтобы управлять занятиями, просматривать репетиторов и вести историю уроков.
+            </h5>
+            <nav>
+                <h5><i class="material-symbols-rounded">star</i>Отзывы о репетиторах</h5>
+                <h5><i class="material-symbols-rounded">school</i>Запись на занятия</h5>
+            </nav>
+        </section>
         <form>
             <header>
                 <nav>
-                    <button>Войти</button>
+                    <button class="active">Войти</button>
                     <button>Зарегестрироваться</button>
                 </nav>
             </header>
             <div>
-                <div class="form-group">
+                <div>
                     <label for="email">Email</label>
                     <input type="email" id="email" placeholder="test@gmail.com" required>
                 </div>
 
-                <!-- Поле Пароль -->
-                <div class="form-group">
-                    <div>
+                <div>
+                    <nav>
                         <label for="password">Пароль</label>
-                        <a href="#" class="forgot-link">Забыли пароль?</a>
-                        <input type="password" id="password" placeholder="••••••" required>
-                    </div>
-                    <!-- <button type="button" class="toggle-password" aria-label="Показать пароль"></button> -->
+                        <a href="#" class="link">Забыли пароль?</a>
+                    </nav>
+                    <input type="password" id="password" placeholder="••••••" required>
                 </div>
             </div>
 
-            <!-- Чекбокс Запомнить меня -->
-            <div class="checkbox-group">
+            <div>
                 <input type="checkbox" id="remember-me">
                 <label for="remember-me">Запомнить меня</label>
             </div>
 
-            <!-- Кнопка отправки -->
             <button type="submit" class="submit-btn">Войти</button>
             </dв>
         </form>
     </section>
+    <footer data-template="footer"></footer>
 </body>
