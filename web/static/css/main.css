@@ -1,12 +1,13 @@
 @import url("layout/body.css");
 @import url("layout/header.css");
+@import url("layout/main.css");
 @import url("layout/footer.css");
-@import url("layout/cards.css");
 @import url("sections.css");
 @import url("fonts.css");
 @import url("icons.css");
 @import url("objects/buttons.css");
 @import url("objects/inputs.css");
+@import url("objects/cards.css");
 @import url("forms.css");
 
 :root,

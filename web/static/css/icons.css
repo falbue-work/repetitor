@@ -2,6 +2,10 @@
     color: var(--accent)
 }
 
+h3>i.material-symbols-rounded.accent {
+    font-size: var(--h2) !important;
+}
+
 .material-symbols-rounded.ghost {
     color: var(--pale-sky);
     background-color: color-mix(in srgb, var(--pale-sky) 20%, transparent);
@@ -40,4 +44,9 @@ span.material-symbols-rounded {
     background: var(--feta-gradient);
     border-radius: var(--border-radius);
     padding: var(--padding);
+}
+
+.fill {
+    font-variation-settings:
+        'FILL' 1
 }

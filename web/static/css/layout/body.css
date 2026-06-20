@@ -16,5 +16,5 @@ body>main {
     min-height: 80vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: calc(var(--gap)*4)
 }

@@ -23,10 +23,13 @@ button[type="submit"] {
 
 button.ghost,
 a:not(:has(div, i)).ghost {
-    background-color: var(--feta);
     border: 1px solid var(--border-color-active);
     color: var(--green-haze) !important;
-    background: none;
+    background: var(--feta);
+}
+
+button.ghost.red {
+    filter: hue-rotate(220deg);
 }
 
 button>i.material-symbols-rounded,
