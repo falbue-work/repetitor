@@ -112,3 +112,24 @@ section.placeholder span {
 
 
 }
+
+section.placeholder-2 {
+    display: flex;
+    background-color: var(--feta);
+    padding: calc(var(--padding));
+    border-radius: var(--border-radius);
+    flex-direction: column;
+    width: 100%;
+}
+
+section.placeholder-2>header {
+    margin-bottom: calc(var(--gap)/2);
+}
+
+section.placeholder-2 h5 {
+    font-weight: 400;
+}
+
+section.placeholder-2 h4 {
+    font-weight: 600;
+}

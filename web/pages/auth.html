@@ -26,14 +26,17 @@
                 <h5><i class="material-symbols-rounded">school</i>Запись на занятия</h5>
             </nav>
         </section>
-        <form>
+
+
+        <form id="auth-form">
             <header>
                 <nav>
-                    <button class="active">Войти</button>
-                    <button>Зарегестрироваться</button>
+                    <button type="button" class="active" data-form-body="login">Войти</button>
+                    <button type="button" data-form-body="register">Зарегестрироваться</button>
                 </nav>
             </header>
-            <div>
+
+            <div id="login">
                 <div>
                     <label for="email">Email</label>
                     <input type="email" id="email" placeholder="test@gmail.com" required>
@@ -46,19 +49,93 @@
                     </nav>
                     <input type="password" id="password" placeholder="••••••" required>
                 </div>
+
+                <div>
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">Запомнить меня</label>
+                </div>
+
+                <button type="submit">Войти</button>
             </div>
 
-            <div>
-                <input type="checkbox" id="remember-me">
-                <label for="remember-me">Запомнить меня</label>
-            </div>
+            <div id="register" hidden>
+                <div>
+                    <label for="reg-name">Имя</label>
+                    <input type="text" id="reg-name" placeholder="Как вас называть?" required>
+                </div>
+                <div>
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="test@gmail.com" required>
+                </div>
 
-            <button type="submit" class="submit-btn">Войти</button>
+                <div>
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" placeholder="••••••" required>
+                </div>
+
+                <div>
+                    <label for="reg-password-confirm">Подтвердите пароль</label>
+                    <input type="password" id="reg-password-confirm" placeholder="••••••" required>
+                </div>
+
+                <button type="submit">Зарегистрироваться</button>
+
+                <section class="placeholder-2">
+                    <header>
+                        <h4>Что вы получите</h4>
+                    </header>
+                    <ul>
+                        <li>
+                            <h5> <i class="material-symbols-rounded accent">check_circle</i>История занятий с
+                                репетитором
+                            </h5>
+                        </li>
+                        <li>
+                            <h5> <i class="material-symbols-rounded accent">check_circle</i>Удобная запись на уроки
+                            </h5>
+                        </li>
+                        <li>
+                            <h5> <i class="material-symbols-rounded accent">check_circle</i>Избранные репетиторы
+                            </h5>
+                        </li>
+                        <li>
+                            <h5> <i class="material-symbols-rounded accent">check_circle</i>Уведомления и
+                                напоминания</h5>
+                        </li>
+                    </ul>
+                </section>
+            </div>
         </form>
-        <nav>
+        <div class="flex">
             <h5 class="ghost">Вы репетитор?</h5>
             <a href="/register/tutor" class="link">Создать анкету репетитора →</a>
-        </nav>
+        </div>
     </section>
     <footer data-template="footer"></footer>
 </body>
+<script>
+    const form = document.getElementById('auth-form');
+    const switchButtons = form.querySelectorAll('header nav button[data-form-body]');
+    const formBodies = form.querySelectorAll('form > div, :scope > div');
+
+    function switchForm(targetId) {
+        switchButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.formBody === targetId);
+        });
+
+        formBodies.forEach(body => {
+            const isVisible = body.id === targetId;
+            body.hidden = !isVisible;
+
+            body.querySelectorAll('input').forEach(input => {
+                input.disabled = !isVisible;
+            });
+        });
+    }
+
+    switchButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchForm(btn.dataset.formBody));
+    });
+
+    switchForm(switchButtons[0].dataset.formBody);
+</script>

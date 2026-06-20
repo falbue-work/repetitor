@@ -54,7 +54,7 @@ form div:has(label) {
     gap: var(--gap);
 }
 
-form div:has(input[type="checkbox"]) {
+form div:has(> input[type="checkbox"]) {
     display: flex;
     align-items: center;
     flex-direction: row;
@@ -72,4 +72,12 @@ form label {
 
 form input {
     width: 100%;
+}
+
+form>div[hidden] {
+    display: none !important;
+}
+
+form+div {
+    margin-top: var(--gap);
 }
