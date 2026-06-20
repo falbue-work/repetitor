@@ -59,6 +59,7 @@ section.block {
 section:has(> section:nth-child(2):last-child) {
     display: flex;
     gap: calc(var(--gap)*4);
+    flex-wrap: wrap;
 }
 
 section:has(> section:nth-child(2):last-child)>section:nth-child(2) {
