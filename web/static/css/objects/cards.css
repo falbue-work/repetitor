@@ -38,3 +38,8 @@
 .card>header:has(hr) {
     align-items: start;
 }
+
+.card form {
+    background-color: nonde;
+    box-shadow: none;
+}

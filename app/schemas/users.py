@@ -17,6 +17,7 @@ class UserCreate(schemas.BaseUserCreate):
 
 
 class UserUpdate(schemas.BaseUserUpdate):
+    first_name: str | None = None
     role: str | None = None
     phone: str | None = None
 

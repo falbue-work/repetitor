@@ -39,6 +39,10 @@ nav>:has(button) {
     width: auto;
 }
 
+nav:has(button[type="submit"]) {
+    flex-wrap: nowrap;
+}
+
 main>section>header,
 body>section>header {
     width: auto;
@@ -143,12 +147,12 @@ section.placeholder-2 h4 {
     font-weight: 600;
 }
 
-
 .profile>section>section {
     gap: calc(var(--gap)*2);
     display: flex;
     gap: var(--gap);
     flex-direction: column;
+    height: fit-content;
 }
 
 .profile>section>section:first-child {

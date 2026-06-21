@@ -9,6 +9,10 @@ form {
     box-shadow: var(--active-shadow);
 }
 
+section form {
+    width: 100%;
+}
+
 form>header {
     display: flex;
     margin-bottom: calc(var(--gap)*3);
@@ -74,7 +78,7 @@ form input {
     width: 100%;
 }
 
-form>div[hidden] {
+*[hidden] {
     display: none !important;
 }
 

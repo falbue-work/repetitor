@@ -1,6 +1,5 @@
 <head>
     <script type="module" src="/static/js/auth.js"></script>
-    <script src="/cdn/js/ui/forms.js"></script>
 </head>
 
 <body>
@@ -32,12 +31,12 @@
         <form id="auth-form">
             <header>
                 <nav>
-                    <button type="button" class="active" data-form-body="login">Войти</button>
-                    <button type="button" data-form-body="register">Зарегестрироваться</button>
+                    <button type="button" class="active" data-replaced="login">Войти</button>
+                    <button type="button" data-replaced="register">Зарегестрироваться</button>
                 </nav>
             </header>
 
-            <div id="login">
+            <div id="login" data-replaced="login">
                 <div>
                     <label for="email">Email</label>
                     <input type="email" id="email" placeholder="test@gmail.com" required>
@@ -59,7 +58,7 @@
                 <button type="submit">Войти</button>
             </div>
 
-            <div id="register" hidden>
+            <div id="register" data-replaced="register" hidden>
                 <div>
                     <label for="reg-name">Имя</label>
                     <input type="text" id="reg-name" placeholder="Как вас называть?" required>
