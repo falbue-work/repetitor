@@ -5,14 +5,13 @@ from datetime import datetime
 
 class UserRead(schemas.BaseUser[int]):
     role: str
+    first_name: str
     phone: str | None = None
     created_at: datetime
 
 
 class UserCreate(schemas.BaseUserCreate):
     first_name: str
-    last_name: str
-    patronymic: str | None = None
     role: str = "user"
     phone: str | None = None
 
@@ -24,6 +23,4 @@ class UserUpdate(schemas.BaseUserUpdate):
 
 class UserUpdateMe(SQLModel):
     first_name: str
-    last_name: str
-    patronymic: str | None = None
     phone: str | None = None
