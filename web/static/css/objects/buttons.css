@@ -1,5 +1,5 @@
 button,
-a:not(:has(div, i)) {
+a:not(:has(div)) {
     background: var(--button);
     border-radius: calc(var(--border-radius)/1.2);
     color: var(--white);
@@ -22,7 +22,7 @@ button[type="submit"] {
 }
 
 button.ghost,
-a:not(:has(div, i)).ghost {
+a:not(:has(div)).ghost {
     border: 1px solid var(--border-color-active);
     color: var(--green-haze) !important;
     background: var(--feta);
@@ -33,18 +33,18 @@ button.ghost.red {
 }
 
 button>i.material-symbols-rounded,
-a:not(:has(div, i))>i.material-symbols-rounded {
+a:not(:has(div))>i.material-symbols-rounded {
     font-size: var(--h3) !important;
 }
 
 button:hover,
-a:not(:has(div, i)):hover {
+a:not(:has(div)):hover {
     transform: scale(1.01);
     box-shadow: var(--active-shadow);
 }
 
 button.ghost:hover,
-a:not(:has(div, i)).ghost:hover {
+a:not(:has(div)).ghost:hover {
     transform: none;
     box-shadow: none;
     background-color: var(--border-color-active);

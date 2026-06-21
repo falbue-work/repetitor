@@ -39,3 +39,7 @@ body>header h1>* {
 header header>nav>input {
     flex: 1;
 }
+
+header header>nav>nav {
+    width: auto;
+}

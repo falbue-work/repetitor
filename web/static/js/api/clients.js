@@ -1,14 +1,18 @@
 const URL =
-    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-        ? 'http://localhost:8000'
-        : 'https://api.repetitor.my';
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://localhost:8000"
+        : "https://api.repetitor.my";
 
 const extractErrorMessage = (errorData) => {
     const detail = errorData?.detail;
     if (!detail) return null;
-    if (typeof detail === 'string') return detail;
+    if (typeof detail === "string") return detail;
     if (Array.isArray(detail)) {
-        return detail.map((e) => e.msg).filter(Boolean).join('; ');
+        return detail
+            .map((e) => e.msg)
+            .filter(Boolean)
+            .join("; ");
     }
     return null;
 };
@@ -16,8 +20,8 @@ const extractErrorMessage = (errorData) => {
 class FastApiUserClient {
     constructor(baseURL) {
         this.baseURL = baseURL;
-        this.tokenKey = 'access_token';
-        this.userPrefix = 'user_';
+        this.tokenKey = "access_token";
+        this.userPrefix = "user_";
     }
 
     getToken() {
@@ -37,14 +41,15 @@ class FastApiUserClient {
     }
 
     saveUserData(userData) {
-        if (!userData || typeof userData !== 'object') return;
+        if (!userData || typeof userData !== "object") return;
         Object.entries(userData).forEach(([key, value]) => {
             const storageKey = this.userPrefix + key;
             if (value === undefined || value === null) {
                 localStorage.removeItem(storageKey);
                 return;
             }
-            const storedValue = typeof value === 'string' ? value : JSON.stringify(value);
+            const storedValue =
+                typeof value === "string" ? value : JSON.stringify(value);
             localStorage.setItem(storageKey, storedValue);
         });
     }
@@ -53,7 +58,8 @@ class FastApiUserClient {
         const userData = {};
         for (let i = 0; i < localStorage.length; i++) {
             const storageKey = localStorage.key(i);
-            if (!storageKey || !storageKey.startsWith(this.userPrefix)) continue;
+            if (!storageKey || !storageKey.startsWith(this.userPrefix))
+                continue;
             const key = storageKey.slice(this.userPrefix.length);
             const rawValue = localStorage.getItem(storageKey);
             try {
@@ -79,56 +85,62 @@ class FastApiUserClient {
     logout() {
         this.clearToken();
         this.clearUserData();
-        window.location.href = '/';
+        window.location.href = "/";
     }
 
     handleUnauthorized() {
         this.clearToken();
         this.clearUserData();
-        if (window.location.pathname !== '/auth') {
-            window.location.href = '/auth';
+        if (window.location.pathname !== "/auth") {
+            window.location.href = "/auth";
         }
     }
 
     async fetchCurrentUser() {
-        const userData = await this.get('/users/me');
+        const userData = await this.get("/users/me");
         this.saveUserData(userData);
         return userData;
     }
 
     async request(url, options = {}) {
-        const headers = { 'Content-Type': 'application/json', ...options.headers };
+        const headers = {
+            "Content-Type": "application/json",
+            ...options.headers,
+        };
         const token = this.getToken();
-        if (token) headers['Authorization'] = `Bearer ${token}`;
+        if (token) headers["Authorization"] = `Bearer ${token}`;
 
         let response;
         try {
             response = await fetch(this.baseURL + url, { ...options, headers });
         } catch {
-            throw new Error('Ошибка сети. Проверьте подключение к интернету.');
+            throw new Error("Ошибка сети. Проверьте подключение к интернету.");
         }
 
         if (response.status === 401 || response.status === 422) {
             this.handleUnauthorized();
-            throw new Error('Сессия истекла. Пожалуйста, войдите снова.');
+            throw new Error("Сессия истекла. Пожалуйста, войдите снова.");
         }
 
         if (response.status === 204) return null;
 
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
-            throw new Error(extractErrorMessage(errorData) || `Ошибка HTTP: ${response.status}`);
+            throw new Error(
+                extractErrorMessage(errorData) ||
+                    `Ошибка HTTP: ${response.status}`,
+            );
         }
 
         return response.json();
     }
 
     get(url, options = {}) {
-        return this.request(url, { ...options, method: 'GET' });
+        return this.request(url, { ...options, method: "GET" });
     }
 
     delete(url, options = {}) {
-        return this.request(url, { ...options, method: 'DELETE' });
+        return this.request(url, { ...options, method: "DELETE" });
     }
 
     _mutate(url, method, body = null, options = {}) {
@@ -140,29 +152,31 @@ class FastApiUserClient {
     }
 
     post(url, body = null, options = {}) {
-        return this._mutate(url, 'POST', body, options);
+        return this._mutate(url, "POST", body, options);
     }
 
     put(url, body = null, options = {}) {
-        return this._mutate(url, 'PUT', body, options);
+        return this._mutate(url, "PUT", body, options);
     }
 
     patch(url, body = null, options = {}) {
-        return this._mutate(url, 'PATCH', body, options);
+        return this._mutate(url, "PATCH", body, options);
     }
 
     async login(email, password) {
         const formData = new URLSearchParams({ username: email, password });
 
-        const response = await fetch(this.baseURL + '/auth/jwt/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        const response = await fetch(this.baseURL + "/auth/jwt/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: formData.toString(),
         });
 
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
-            throw new Error(extractErrorMessage(errorData) || 'Неверный логин или пароль');
+            throw new Error(
+                extractErrorMessage(errorData) || "Неверный логин или пароль",
+            );
         }
 
         const data = await response.json();
@@ -179,10 +193,10 @@ class FastApiUserClient {
             is_active: true,
             is_superuser: false,
             is_verified: false,
-            phone: '',
-            role: 'user',
+            phone: "",
+            role: "user",
         };
-        const response = await this.post('/auth/register', payload);
+        const response = await this.post("/auth/register", payload);
         await this.login(email, password);
         return response;
     }
