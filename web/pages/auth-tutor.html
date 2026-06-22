@@ -1,12 +1,13 @@
-<head>
-</head>
+<head> </head>
 
 <body>
     <header data-template="header"></header>
 
     <section>
         <header>
-            <a href="/" class="accent link"><i class="material-symbols-rounded accent">arrow_left_alt</i>Вернуться на главную</a>
+            <a href="/" class="accent link"
+                ><i class="material-symbols-rounded accent">arrow_left_alt</i>Вернуться на главную</a
+            >
         </header>
 
         <section class="placeholder">
@@ -26,8 +27,281 @@
             </nav>
         </section>
 
-        <form id="auth-form"></form>
+        <section class="card">
+            <header>
+                <nav>
+                    <button data-replaced="login">Войти</button
+                    ><button class="active" data-replaced="register">Стать репетитором</button>
+                </nav>
+            </header>
+        </section>
+
+        <section data-replaced="login" hidden style="width: 100%">
+            <form class="card">
+                <header>
+                    <nav>
+                        <h3><i class="material-symbols-rounded placeholder">lock</i>Вход в кабинет</h3>
+                    </nav>
+                </header>
+                <section>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="example@mail.com" required />
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required />
+                    </div>
+                </section>
+                <a href="" class="link">
+                    <h5>Забыли пароль?</h5>
+                </a>
+            </form>
+            <button type="submit" class="accent"><i class="material-symbols-rounded">login</i> Войти</button>
+        </section>
+
+        <section data-replaced="register">
+            <section class="card">
+                <img src="" alt="Репетитор" />
+                <div>
+                    <h4>Ваше имя появиться здесь</h4>
+                    <h5 class="ghost">Статус не выбран</h5>
+                </div>
+            </section>
+
+            <form class="card">
+                <header>
+                    <nav>
+                        <h3><i class="material-symbols-rounded placeholder blue">person</i>ФИО</h3>
+                        <h6 class="ghost">*обязательно</h6>
+                    </nav>
+                </header>
+                <section>
+                    <div>
+                        <label for="">Фамилия</label>
+                        <input type="text" placeholder="Иванов" required />
+                    </div>
+                    <div>
+                        <div>
+                            <label for="">Имя</label>
+                            <input type="text" placeholder="Иван" required />
+                        </div>
+                        <div>
+                            <label for="">Отчество</label>
+                            <input type="text" placeholder="Иванович" required />
+                        </div>
+                    </div>
+                </section>
+            </form>
+
+            <form class="card">
+                <header>
+                    <nav>
+                        <h3><i class="material-symbols-rounded placeholder">phone</i>Контакты</h3>
+                    </nav>
+                </header>
+                <section>
+                    <div>
+                        <label for="">Email</label>
+                        <input type="email" placeholder="example@mail.com" required />
+                    </div>
+                    <div>
+                        <div>
+                            <label for="">Телефон</label>
+                            <input type="tel" placeholder="+7 (999) 999-99-99" required />
+                        </div>
+                        <div>
+                            <label for="">Telegram</label>
+                            <input type="text" placeholder="@username" required />
+                        </div>
+                    </div>
+                </section>
+            </form>
+
+            <form class="card">
+                <header>
+                    <nav>
+                        <h3><i class="material-symbols-rounded placeholder violet">school</i>Стаж и статутс</h3>
+                    </nav>
+                </header>
+                <section>
+                    <div>
+                        <h4 for="">Опыт преподавания:</h4>
+                        <div>
+                            <label>
+                                <input type="radio" name="experience" value="1" />
+                                <span>Менее 1 года</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="experience" value="2" />
+                                <span>1-3 года</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="experience" value="3" />
+                                <span>3-5 лет</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="4" />
+                                <span>5-10 лет</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="5" />
+                                <span>Более 10 лет</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 for="">Статус:</h4>
+                        <div>
+                            <label>
+                                <input type="radio" name="type-experience" value="1" />
+                                <span
+                                    >Студент
+                                    <h6>Обучаюсь в вузе</h6></span
+                                >
+                            </label>
+
+                            <label>
+                                <input type="radio" name="type-experience" value="2" />
+                                <span
+                                    >Выпускник
+                                    <h6 class="ghost">Закончил обучение в вузе</h6></span
+                                >
+                            </label>
+
+                            <label>
+                                <input type="radio" name="type-experience" value="3" />
+                                <span
+                                    >Учитель школы
+                                    <h6>Работаю в школе</h6></span
+                                >
+                            </label>
+                            <label>
+                                <input type="radio" name="type-experience" value="4" />
+                                <span
+                                    >Преподаватель ВУЗа
+                                    <h6>Перподаю в вузе</h6></span
+                                >
+                            </label>
+                            <label>
+                                <input type="radio" name="type-experience" value="5" />
+                                <span
+                                    >Частный специалист
+                                    <h6>Частная практика</h6></span
+                                >
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="">Учебное заведение</label>
+                        <input type="text" id="" name="" placeholder="Введите название учебного заведения" />
+                    </div>
+                    <div>
+                        <label for="">О себе</label>
+                        <textarea id="" name="" placeholder="Расскажите о себе и вашем опыте"></textarea>
+                    </div>
+                </section>
+            </form>
+
+            <form class="card">
+                <header>
+                    <nav>
+                        <h3>
+                            <i class="material-symbols-rounded placeholder yellow">attach_money</i>Прайс по предметам
+                        </h3>
+                    </nav>
+                </header>
+                <section>
+                    <div>
+                        <h4 for="">Выберите до 3 предметов - мы подтянем рекомендованные цены</h4>
+                        <div data-max-selected="3">
+                            <label>
+                                <input type="checkbox" name="subject" value="1" />
+                                <span><i class="material-symbols-rounded accent">book</i>Математика</span>
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="subject" value="2" />
+                                <span><i class="material-symbols-rounded accent">book</i>Физика</span>
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="subject" value="3" />
+                                <span><i class="material-symbols-rounded accent">book</i>Химия</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="4" />
+                                <span><i class="material-symbols-rounded accent">book</i>Биология</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="5" />
+                                <span><i class="material-symbols-rounded accent">book</i>История</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="6" />
+                                <span><i class="material-symbols-rounded accent">book</i>Английский язык</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="7" />
+                                <span><i class="material-symbols-rounded accent">book</i>Русский язык</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="8" />
+                                <span><i class="material-symbols-rounded accent">book</i>Информатика</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="9" />
+                                <span><i class="material-symbols-rounded accent">book</i>Литература</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="subject" value="10" />
+                                <span><i class="material-symbols-rounded accent">book</i>Обществознание</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </form>
+            <form class="card">
+                <header>
+                    <nav>
+                        <h3><i class="material-symbols-rounded placeholder blue">key</i>Придумайте пароль</h3>
+                    </nav>
+                </header>
+                <section>
+                    <input type="password" required placeholder="••••••" />
+                </section>
+            </form>
+
+            <button type="submit" class="accent"><i class="material-symbols-rounded">school</i> Создать анкету</button>
+        </section>
     </section>
 
     <footer data-template="footer"></footer>
+
+    <script>
+        document.querySelectorAll("[data-max-selected]").forEach((container) => {
+            const maxSelected = parseInt(container.getAttribute("data-max-selected"));
+            const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+
+            checkboxes.forEach((checkbox) => {
+                checkbox.addEventListener("change", function () {
+                    const checkedCount = container.querySelectorAll('input[type="checkbox"]:checked').length;
+
+                    if (checkedCount >= maxSelected) {
+                        checkboxes.forEach((cb) => {
+                            if (!cb.checked) {
+                                cb.disabled = true;
+                            }
+                        });
+                    } else {
+                        checkboxes.forEach((cb) => {
+                            cb.disabled = false;
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </body>

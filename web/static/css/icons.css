@@ -1,8 +1,8 @@
 .material-symbols-rounded.accent {
-    color: var(--accent)
+    color: var(--accent);
 }
 
-h3>i.material-symbols-rounded.accent {
+h3 > i.material-symbols-rounded.accent {
     font-size: var(--h2) !important;
 }
 
@@ -10,7 +10,7 @@ h3>i.material-symbols-rounded.accent {
     color: var(--pale-sky);
     background-color: color-mix(in srgb, var(--pale-sky) 20%, transparent);
     padding: 8px;
-    border-radius: calc(var(--border-radius)/1.5);
+    border-radius: calc(var(--border-radius) / 1.5);
 }
 
 .material-symbols-rounded.active {
@@ -30,7 +30,6 @@ span.material-symbols-rounded {
     font-size: 1.4rem !important;
 }
 
-
 *:has(> i) {
     display: inline-flex;
     align-items: center;
@@ -47,6 +46,24 @@ span.material-symbols-rounded {
 }
 
 .fill {
-    font-variation-settings:
-        'FILL' 1
+    font-variation-settings: "FILL" 1;
+}
+
+i.material-symbols-rounded.placeholder {
+    padding: calc(var(--padding) / 2);
+    border-radius: calc(var(--border-radius) / 2);
+    color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.placeholder.blue {
+    filter: hue-rotate(80deg);
+}
+
+.placeholder.yellow {
+    filter: hue-rotate(270deg);
+}
+
+.placeholder.violet {
+    filter: hue-rotate(120deg);
 }

@@ -1,7 +1,7 @@
 button,
 a:not(:has(div)) {
     background: var(--button);
-    border-radius: calc(var(--border-radius)/1.2);
+    border-radius: calc(var(--border-radius) / 1.2);
     color: var(--white);
     padding: 10px 20px;
     display: flex;
@@ -32,8 +32,8 @@ button.ghost.red {
     filter: hue-rotate(220deg);
 }
 
-button>i.material-symbols-rounded,
-a:not(:has(div))>i.material-symbols-rounded {
+button > i.material-symbols-rounded,
+a:not(:has(div)) > i.material-symbols-rounded {
     font-size: var(--h3) !important;
 }
 
@@ -57,7 +57,7 @@ a {
 }
 
 a.accent {
-    color: var(--accent)
+    color: var(--accent);
 }
 
 .link {
@@ -66,13 +66,46 @@ a.accent {
     text-align: left;
     font-size: var(--h5);
     justify-content: start;
-    padding: calc(var(--padding)/5) 0;
-
+    padding: calc(var(--padding) / 5) 0;
 }
 
 .link:hover,
-.link:hover>* {
+.link:hover > * {
     transform: scale(1);
     box-shadow: none;
     color: var(--accent) !important;
+}
+
+.card:has(header):not(:has(> *:not(header))) {
+    padding: calc(var(--padding) / 4);
+    background: var(--athens-gray);
+    border: none;
+}
+
+.card:has(header):not(:has(> *:not(header))) button,
+.card > header:only-child button {
+    flex: 1;
+    background: none;
+    color: var(--text-secondary);
+    font-size: var(--h4);
+    border-radius: calc(var(--border-radius) / 1.2);
+}
+
+.card:has(header):not(:has(> *:not(header))) nav {
+    gap: 0;
+}
+
+.card:has(header):not(:has(> *:not(header))) button.active,
+.card > header:only-child button.active {
+    flex: 1;
+    background: var(--white);
+    color: var(--accent);
+    font-size: var(--h4);
+    border-radius: calc(var(--border-radius) / 1.2);
+}
+
+.card:has(header):not(:has(> *:not(header))) button:hover,
+.card > header:only-child button:hover {
+    box-shadow: none;
+    transform: scale(1);
 }

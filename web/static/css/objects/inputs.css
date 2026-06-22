@@ -1,5 +1,12 @@
-input {
-    border-radius: calc(var(--border-radius)/2);
+form label,
+form section h4 {
+    font-size: var(--h5);
+    color: var(--text-secondary);
+}
+
+input,
+textarea {
+    border-radius: calc(var(--border-radius) / 2);
     padding: 10px 20px;
     background-color: var(--white);
     color: var(--text-color);
@@ -10,63 +17,105 @@ input {
     width: auto;
 }
 
-input:focus {
+input:focus,
+textarea:focus {
     outline: none;
     border-color: var(--green-haze);
 }
 
-input::placeholder {
+input::placeholder,
+textarea::placeholder {
     color: var(--text-secondary);
     font-size: var(--h5);
     font-weight: 450;
 }
 
-
-
-
-/* Группа элементов */
-.filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-}
-
-.filter-item {
+label:has(> input[type="radio"]),
+label:has(> input[type="checkbox"]) {
     cursor: pointer;
 }
 
-.filter-item input {
+label > input[type="radio"],
+label > input[type="checkbox"] {
     position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
 }
 
-.filter-item input+span {
+label:has(> input[type="radio"]),
+label:has(> input[type="checkbox"]) {
+    cursor: pointer;
+}
+
+label > input[type="radio"],
+label > input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+label > input[type="radio"] + span,
+label > input[type="checkbox"] + span {
     background-color: var(--white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--padding)/4) calc(var(--padding)/3);
     color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: calc(var(--border-radius)/2);
+    border-color: var(--border-color);
+    border-style: solid;
     font-size: var(--h5);
     font-weight: 700;
     transition: all 0.15s ease-in-out;
     user-select: none;
 }
 
-.filter-item:hover input:not(:checked)+span {
+label > input[type="checkbox"] + span {
+    padding: calc(var(--padding) / 4) calc(var(--padding) / 3);
+    border-width: 1px;
+    border-radius: calc(var(--border-radius) / 2);
+}
+
+label > input[type="radio"] + span {
+    padding: calc(var(--padding) / 2) var(--padding);
+    border-width: 2px;
+    border-radius: var(--border-radius);
+}
+
+label:has(> input[type="radio"]) > span {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+label:has(> input[type="radio"]) > span > h6 {
+    color: var(--text-secondary);
+}
+
+label:hover input:not(:checked) + span {
     border-color: var(--border-color-active);
     color: var(--accent);
 }
 
-.filter-item input:checked+span {
+label:has(> input[type="checkbox"]) input:checked + span {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--white);
+}
+
+label:has(> input[type="checkbox"]) input:checked + span > i {
+    color: var(--white);
+}
+label:has(> input[type="radio"]) input:checked + span {
+    background: var(--feta);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+label:has(> input[type="checkbox"]:disabled) > span {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* Кнопка "Ещё" в конце списка */

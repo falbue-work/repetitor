@@ -13,20 +13,6 @@
                 "ogDescription": "Общение в реальном времени!",
                 "ogImage": "/static/icons/og-image.png"
             }
-        },
-        {
-            "path": "/auth-test",
-            "page": "auth",
-            "seo": {
-                "title": "Life Message",
-                "description": "Анонимный чат в реальном времени",
-                "keywords": "chat, anonymous",
-                "author": "falbue",
-                "robots": "index, nofollow",
-                "ogTitle": "Life Message",
-                "ogDescription": "Общение в реальном времени!",
-                "ogImage": "/static/icons/og-image.png"
-            }
         }
     ]
 }
