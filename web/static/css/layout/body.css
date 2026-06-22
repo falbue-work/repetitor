@@ -1,8 +1,8 @@
-html>body {
+html > body {
     margin: 0 auto;
     min-height: 100vh;
     max-width: var(--max-width);
-    padding: 24px 32px 32px 32px;
+    padding: 24px 16px 32px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -10,11 +10,11 @@ html>body {
     gap: 60px;
 }
 
-body>main {
+body > main {
     margin: 0 auto;
     width: 100%;
     min-height: 80vh;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--gap)*4)
+    gap: calc(var(--gap) * 4);
 }
