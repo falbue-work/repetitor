@@ -9,10 +9,13 @@
 @import url("objects/inputs.css");
 @import url("objects/cards.css");
 @import url("forms.css");
+@import url("menus/dropdown.css");
 
 :root,
 :host {
-    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-sans:
+        ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -28,15 +31,15 @@
 :root {
     --scandal-gradient: linear-gradient(160deg, rgb(240, 253, 244) 0%, rgb(236, 253, 245) 40%, rgb(248, 250, 252) 100%);
     --feta-gradient: linear-gradient(135deg, rgb(220, 252, 231), rgb(167, 243, 208));
-    --button: linear-gradient(160deg, #16A34A, #059669);
+    --button: linear-gradient(160deg, #16a34a, #059669);
     --ebony: #101828;
 
-    --green-haze: #00A63E;
-    --feta: #F0FDF4;
-    --ice-cold: #B9F8CF;
-    --scandal: #DCFCE7;
-    --pale-sky: #6A7282;
-    --athens-gray: #E5E7EB;
+    --green-haze: #00a63e;
+    --feta: #f0fdf4;
+    --ice-cold: #b9f8cf;
+    --scandal: #dcfce7;
+    --pale-sky: #6a7282;
+    --athens-gray: #e5e7eb;
     --white: #fff;
 
     --text-color: var(--ebony);
@@ -50,7 +53,8 @@
     --gap: 8px;
     --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
     --padding: 16px;
-    --active-shadow: 0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
+    --active-shadow:
+        0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
 
     --h1: clamp(2rem, 8vw, 2.5rem);
     --h2: clamp(1.125rem, 5vw, 2rem);

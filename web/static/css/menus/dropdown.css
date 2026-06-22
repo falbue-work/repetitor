@@ -1,0 +1,56 @@
+details > summary {
+    list-style: none;
+    appearance: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+details > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    border-radius: var(--border-radius);
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+
+    position: absolute;
+    z-index: 100;
+    width: max-content;
+    margin-top: calc(var(--gap) * 3);
+    overflow: hidden;
+
+    max-height: 450px;
+    width: 300px;
+    overflow-y: auto;
+}
+
+details > section > nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: calc(var(--padding) / 3);
+    padding-top: 0;
+}
+
+details > section > header {
+    background-color: var(--feta);
+    padding: var(--padding);
+    margin-bottom: 0;
+}
+
+details > summary > h4 > i {
+    transition: 0.3s ease;
+}
+
+details[open] > summary > h4 > i:nth-child(2) {
+    rotate: 180deg;
+}
+
+details > section > nav > a {
+    width: 100%;
+}

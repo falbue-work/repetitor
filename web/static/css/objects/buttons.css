@@ -76,6 +76,24 @@ a.accent {
     color: var(--accent) !important;
 }
 
+.link-2 {
+    color: var(--text-color);
+    background: none;
+    text-align: left;
+    font-size: var(--h5);
+    justify-content: start;
+    padding: calc(var(--padding) / 2) var(--padding);
+    border-radius: calc(var(--border-radius) / 1.2);
+}
+
+.link-2:hover,
+.link-2:hover > * {
+    transform: scale(1);
+    box-shadow: none;
+    color: var(--accent) !important;
+    background: var(--feta);
+}
+
 .card:has(header):not(:has(> *:not(header))) {
     padding: calc(var(--padding) / 4);
     background: var(--athens-gray);
