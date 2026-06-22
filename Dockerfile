@@ -8,7 +8,7 @@ RUN apt-get update && \
 WORKDIR /app
 
 # Копируем requirements и устанавливаем зависимости
-COPY app/requirements.txt ./
+COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Копируем бекенд
