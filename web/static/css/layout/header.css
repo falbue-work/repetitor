@@ -48,11 +48,23 @@ header header > nav > input {
     flex: 1;
 }
 
+body > header button[data-close] {
+    display: none;
+}
+
 @media (max-width: 756px) {
+    body > header button[data-close] {
+        display: flex;
+    }
+
     body > header section:first-child hr,
     body > header section:first-child > div:first-child > div:last-child,
     body > header section:first-child > div:last-child h6 {
         display: none;
+    }
+
+    body > header section:last-child > header {
+        margin-bottom: 0;
     }
 
     body > header header > nav {
@@ -63,16 +75,17 @@ header header > nav > input {
         width: 100%;
     }
     body > header header > nav > nav {
-        margin-top: calc(var(--gap) * 2);
+        margin: calc(var(--gap) * 2) 0;
     }
 
-    body > header header > nav a {
+    body > header header > nav > a {
         flex: 1;
+        width: 100%;
+        justify-content: space-between;
     }
 
-    body > header section:last-child > nav > nav {
-        display: flex;
-        flex-direction: column;
+    body > header header > nav > nav > a {
+        flex: 1;
     }
     body > header section:last-child > nav > h5 {
         display: none;

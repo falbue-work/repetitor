@@ -24,14 +24,19 @@
         <header>
             <nav>
                 <a href="/">
-                    <span class="material-symbols-rounded accent2">school</span>
-                    <div class="column">
-                        <h1>repetitor.<span class="accent">my</span></h1>
-                        <h5 class="ghost">Поиск репетиторов онлайн</h5>
+                    <div>
+                        <span class="material-symbols-rounded accent2">school</span>
+                        <div class="column">
+                            <h1>repetitor.<span class="accent">my</span></h1>
+                            <h5 class="ghost">Поиск репетиторов онлайн</h5>
+                        </div>
                     </div>
+                    <button type="button" data-close="add_menu" class="ghost">
+                        <i class="material-symbols-rounded">close</i>
+                    </button>
                 </a>
                 <input type="text" placeholder="Найти репетитора по предмету имени и цене..." />
-                <nav>
+                <nav data-close="add_menu">
                     <a href="/auth/tutor" class="ghost"
                         ><i class="material-symbols-rounded">person_add</i>Стать репетитором</a
                     >
@@ -39,7 +44,7 @@
                 </nav>
             </nav>
         </header>
-        <nav>
+        <nav data-close="add_menu">
             <nav>
                 <details>
                     <summary>
