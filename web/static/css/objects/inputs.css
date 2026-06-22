@@ -5,7 +5,8 @@ form section h4 {
 }
 
 input,
-textarea {
+textarea,
+select {
     border-radius: calc(var(--border-radius) / 2);
     padding: 10px 20px;
     background-color: var(--white);
@@ -69,6 +70,8 @@ label > input[type="checkbox"] + span {
     font-weight: 700;
     transition: all 0.15s ease-in-out;
     user-select: none;
+    min-width: 32px;
+    min-height: 24px;
 }
 
 label > input[type="checkbox"] + span {

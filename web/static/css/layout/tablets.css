@@ -1,0 +1,88 @@
+#price-tables {
+    width: 100%;
+}
+
+#price-tables > div {
+    border-radius: var(--border-radius);
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 0;
+}
+
+#price-tables > div > h5,
+#price-tables > div > button,
+#price-tables > div > div {
+    padding: calc(var(--padding) / 2) var(--padding);
+}
+
+#price-tables > div > div:last-child {
+    width: 100%;
+    padding: calc(var(--padding) / 2) var(--padding);
+    background-color: var(--feta);
+    flex-wrap: wrap;
+}
+
+#price-tables > div > header {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--gap);
+    padding: calc(var(--padding) / 2) var(--padding);
+    background-color: var(--feta);
+    margin-bottom: 0;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    border: none;
+    width: 100%;
+}
+
+/* Сброс обводок и отступов для заголовочных и обычных ячеек */
+table th,
+table td {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+thead {
+    background: rgba(0, 0, 0, 0.03);
+}
+thead th {
+    padding: calc(var(--padding) / 2);
+    text-align: center;
+    font-size: var(--h5);
+    color: var(--pale-sky);
+}
+
+table td {
+    padding: calc(var(--padding) / 2);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+table tr {
+    background: rgba(0, 0, 0, 0.015);
+    transition: 0.15s ease-in-out;
+}
+
+table tr:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+table input,
+table textarea,
+table select {
+    border-radius: calc(var(--border-radius) / 2);
+    padding: calc(var(--padding) / 2) calc(var(--padding) / 2);
+    box-sizing: border-box;
+    font-size: var(--h5);
+    border: none;
+}

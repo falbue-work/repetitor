@@ -166,3 +166,13 @@ section.placeholder-2 h4 {
 .profile > section > section:last-child {
     flex: 3 !important;
 }
+
+img {
+    min-width: 100px;
+    min-height: 100px;
+    height: 100%;
+    border-radius: calc(var(--border-radius) / 2);
+    background-color: var(--ice-cold);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
