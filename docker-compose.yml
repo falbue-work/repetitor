@@ -5,9 +5,9 @@ services:
     environment:
       POSTGRES_USER: falbue
       POSTGRES_PASSWORD: 123
-      POSTGRES_DB: repetitor
+      POSTGRES_DB: postgres
     volumes:
-      - /data/databases/falbue/test/postgres:/var/lib/postgresql
+      - /data/databases/falbue/test/postgres:/var/lib/postgres
     ports:
       - "127.0.0.1:5432:5432"
     networks:

@@ -176,3 +176,7 @@ img {
     overflow: hidden;
     box-shadow: var(--shadow);
 }
+
+img alt {
+    display: none;
+}

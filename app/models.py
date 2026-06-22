@@ -27,6 +27,29 @@ class ActionTypeEnum(str, Enum):
     browsing = "Просматривает предмет"
 
 
+class ExperienceEnum(str, Enum):
+    less_than_year = "less_than_year"
+    one_three_years = "one_three_years"
+    three_five_years = "three_five_years"
+    five_ten_years = "five_ten_years"
+    ten_plus_years = "ten_plus_years"
+
+
+class TutorStatusEnum(str, Enum):
+    student = "student"
+    graduate = "graduate"
+    school_teacher = "school_teacher"
+    university_teacher = "university_teacher"
+    private_specialist = "private_specialist"
+
+
+class ServiceTypeEnum(str, Enum):
+    lesson = "lesson"
+    trial = "trial"
+    oge_course = "oge_course"
+    ege_course = "ege_course"
+
+
 class Cities(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     name: str = Field(index=True)
@@ -76,6 +99,13 @@ class Tutors(SQLModel, table=True):
     media: list["Media"] = Relationship(back_populates="tutor")
     schedules: list["Schedules"] = Relationship(back_populates="tutor")
     qa_items: list["QAItems"] = Relationship(back_populates="tutor")
+    experience: ExperienceEnum | None = Field(
+        default=None, sa_column=Column(SAEnum(ExperienceEnum))
+    )
+    status: TutorStatusEnum | None = Field(
+        default=None, sa_column=Column(SAEnum(TutorStatusEnum))
+    )
+    education_place: str | None = None
 
 
 class Users(SQLModel, table=True):
@@ -93,6 +123,7 @@ class Users(SQLModel, table=True):
     )
     phone: str | None = Field(default=None)
     created_at: datetime = Field(default_factory=utcnow)
+    telegram_username: str | None = None
     tutor_profile: Tutors | None = Relationship(back_populates="user")
     bookings: list["Bookings"] = Relationship(back_populates="student")
 
@@ -150,10 +181,10 @@ class TutorSubjects(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     tutor_id: int = Field(foreign_key="tutors.id", index=True)
     category_id: int = Field(foreign_key="categories.id", index=True)
-    custom_price: float | None = Field(default=None)
 
     tutor: "Tutors" = Relationship(back_populates="subjects")
     category: Categories = Relationship(back_populates="tutor_subjects")
+    services: list["TutorServices"] = Relationship(back_populates="tutor_subject")
 
 
 class TutorGrades(SQLModel, table=True):
@@ -187,3 +218,13 @@ class FakeActivity(SQLModel, table=True):
     created_at: datetime = Field(default_factory=utcnow, index=True)
 
     city: Cities = Relationship(back_populates="fake_activities")
+
+
+class TutorServices(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    tutor_subject_id: int = Field(foreign_key="tutorsubjects.id", index=True)
+    service_type: ServiceTypeEnum = Field(sa_column=Column(SAEnum(ServiceTypeEnum)))
+    duration_minutes: int | None = None
+    lessons_count: int | None = None
+    price: float = Field(default=0)
+    tutor_subject: "TutorSubjects" = Relationship(back_populates="services")
