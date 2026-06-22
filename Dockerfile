@@ -1,11 +1,16 @@
 FROM python:3.14.3-slim
 
-# Устанавливаем Nginx
+# Устанавливаем Nginx и git
 RUN apt-get update && \
-    apt-get install -y nginx && \
+    apt-get install -y nginx git && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+
+# Копируем .gitconfig и инициализируем сабмодули
+COPY .gitmodules ./
+RUN git submodule init && \
+    git submodule update
 
 # Копируем requirements и устанавливаем зависимости
 COPY requirements.txt ./
@@ -14,7 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Копируем бекенд
 COPY app/ ./app/
 
-# Копируем фронтенд (статику)
+# Копируем фронтенд (статику) включая сабмодули
 COPY web/ /usr/share/nginx/html/
 
 # Копируем конфигурацию Nginx для SPA
