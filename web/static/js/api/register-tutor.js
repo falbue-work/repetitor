@@ -1,4 +1,4 @@
-import api from "./api/clients.js";
+import api from "./clients.js";
 import notification from "/cdn/js/notification.js";
 
 const SERVICE_TYPE_MAP = {
@@ -110,16 +110,6 @@ async function registerTutor() {
 
     try {
         const response = await api.tutorRegister(payload);
-
-        const data = await response.json().catch(() => null);
-
-        if (response.ok) {
-            alert("Анкета успешно создана!");
-            // window.location.href = "/tutor/dashboard";
-        } else {
-            const message = data?.message || data?.error || `Ошибка сервера: ${response.status}`;
-            alert("Ошибка: " + message);
-        }
     } catch (err) {
         console.error("Ошибка запроса:", err);
         alert("Не удалось подключиться к серверу. Проверьте соединение.");
@@ -130,6 +120,30 @@ async function registerTutor() {
         }
     }
 }
+
+async function handleLogin() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        const button = document.querySelector("#auth-tutor button.accent");
+        button.disabled = true;
+        button.innerHTML = '<i class="material-symbols-rounded">hourglass_empty</i> Загрузка...';
+        const response = await api.login(email, password);
+
+        notification("Вход выполнен!");
+        window.location.href = "/profile";
+    } catch (error) {
+        console.error("Ошибка входа:", error);
+        alert(error.message || "Произошла ошибка. Попробуйте снова.");
+    } finally {
+        const button = document.querySelector("#auth-tutor button.accent");
+        button.disabled = false;
+        button.innerHTML = '<i class="material-symbols-rounded">login</i> Войти';
+    }
+}
+
+window.handleLogin = handleLogin;
 
 // SPA-совместимое делегирование — не зависит от момента выполнения скрипта
 document.addEventListener("click", (e) => {

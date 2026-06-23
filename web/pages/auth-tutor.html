@@ -1,5 +1,5 @@
 <head>
-    <script type="module" src="/static/js/register-tutor.js"></script>
+    <script type="module" src="/static/js/api/register-tutor.js"></script>
     <script src="/static/js/table-tutor.js"></script>
 </head>
 
@@ -34,7 +34,7 @@
             </header>
         </section>
 
-        <section data-replaced="login" hidden style="width: 100%">
+        <section data-replaced="login" id="auth-tutor" hidden style="width: 100%">
             <form class="card">
                 <header>
                     <nav>
@@ -55,7 +55,7 @@
                     <h5>Забыли пароль?</h5>
                 </a>
             </form>
-            <button type="submit" class="accent"><i class="material-symbols-rounded">login</i> Войти</button>
+            <button type="submit" class="accent" onclick="handleLogin(event)"><i class="material-symbols-rounded">login</i> Войти</button>
         </section>
 
         <section data-replaced="register">
