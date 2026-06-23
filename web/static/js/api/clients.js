@@ -1,8 +1,4 @@
-const URL =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-        ? "http://localhost:8000"
-        : "https://api.repetitor.my";
+const URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://localhost:8000" : "https://api.repetitor.my";
 
 const extractErrorMessage = (errorData) => {
     const detail = errorData?.detail;
@@ -48,8 +44,7 @@ class FastApiUserClient {
                 localStorage.removeItem(storageKey);
                 return;
             }
-            const storedValue =
-                typeof value === "string" ? value : JSON.stringify(value);
+            const storedValue = typeof value === "string" ? value : JSON.stringify(value);
             localStorage.setItem(storageKey, storedValue);
         });
     }
@@ -58,8 +53,7 @@ class FastApiUserClient {
         const userData = {};
         for (let i = 0; i < localStorage.length; i++) {
             const storageKey = localStorage.key(i);
-            if (!storageKey || !storageKey.startsWith(this.userPrefix))
-                continue;
+            if (!storageKey || !storageKey.startsWith(this.userPrefix)) continue;
             const key = storageKey.slice(this.userPrefix.length);
             const rawValue = localStorage.getItem(storageKey);
             try {
@@ -126,10 +120,7 @@ class FastApiUserClient {
 
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
-            throw new Error(
-                extractErrorMessage(errorData) ||
-                    `Ошибка HTTP: ${response.status}`,
-            );
+            throw new Error(extractErrorMessage(errorData) || `Ошибка HTTP: ${response.status}`);
         }
 
         return response.json();
@@ -174,9 +165,7 @@ class FastApiUserClient {
 
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
-            throw new Error(
-                extractErrorMessage(errorData) || "Неверный логин или пароль",
-            );
+            throw new Error(extractErrorMessage(errorData) || "Неверный логин или пароль");
         }
 
         const data = await response.json();
@@ -198,6 +187,11 @@ class FastApiUserClient {
         };
         const response = await this.post("/auth/register", payload);
         await this.login(email, password);
+        return response;
+    }
+
+    async tutorRegister(payload) {
+        const response = await this.post("/tutors/create", payload);
         return response;
     }
 }

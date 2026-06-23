@@ -34,9 +34,7 @@ form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const isLogin = !loginSection.hidden;
-    const submitBtn = form.querySelector(
-        `#${isLogin ? "login" : "register"} button[type="submit"]`,
-    );
+    const submitBtn = form.querySelector(`#${isLogin ? "login" : "register"} button[type="submit"]`);
 
     try {
         await (isLogin ? handleLogin(submitBtn) : handleRegister(submitBtn));

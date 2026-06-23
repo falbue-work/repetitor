@@ -86,7 +86,6 @@ class Tutors(SQLModel, table=True):
     user_id: int = Field(foreign_key="users.id", unique=True, index=True)
     city_id: int = Field(foreign_key="cities.id", index=True)
 
-    fio: str = Field()
     about_text: str | None = None
     avatar_url: str | None = None
     is_online: bool = Field(default=False, index=True)
@@ -173,7 +172,6 @@ class Media(SQLModel, table=True):
     published_at: datetime = Field(default_factory=utcnow, index=True)
 
     tutor: "Tutors" = Relationship(back_populates="media")
-    # Categories уже объявлен
     subject: Categories | None = Relationship(back_populates="media_items")
 
 
