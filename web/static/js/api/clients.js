@@ -91,7 +91,7 @@ class FastApiUserClient {
     }
 
     async fetchCurrentUser() {
-        const userData = await this.get("/users/me");
+        const userData = await this.get("/users/me/full");
         this.saveUserData(userData);
         return userData;
     }

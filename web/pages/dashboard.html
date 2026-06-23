@@ -1,0 +1,175 @@
+<head>
+    <script type="module" src="/static/js/api/user.js"></script>
+</head>
+
+<body>
+    <header data-template="header"></header>
+    <main class="profile">
+        <header>
+            <a href="/">
+                <i class="material-symbols-rounded accent">keyboard_arrow_left</i>
+                <div>
+                    <h3>Личный кабинет репетитора</h3>
+                    <h5 class="ghost">Привет, <i data-storage="user_first_name"></i></h5>
+                </div>
+            </a>
+            <button class="ghost red" onclick="logout()">
+                <i class="material-symbols-rounded">logout</i>
+                Выйти
+            </button>
+        </header>
+        <section>
+            <section>
+                <section class="card">
+                    <header>
+                        <img data-gravatar="user_email" alt="Аватар пользователя" width="60" />
+                        <div>
+                            <div class="flex">
+                                <h4><b data-storage="user_last_name"></b></h4>
+                                <h4><b data-storage="user_first_name"></b></h4>
+                            </div>
+                            <h4 class="ghost"><b data-storage="user_patronymic"></b></h4>
+                            <h5 data-storage="user_tutor_profile.user_id" class="ghost"></h5>
+                        </div>
+                    </header>
+                    <section data-replaced="profile-info">
+                        <div class="column">
+                            <h5 data-storage="user_email" class="ghost">
+                                <i class="material-symbols-rounded accent">mail</i>
+                            </h5>
+                            <h5 data-storage="user_phone" class="ghost">
+                                <i class="material-symbols-rounded accent">phone</i>
+                            </h5>
+                            <h5 data-storage="user_telegram_username" class="ghost">
+                                <i class="material-symbols-rounded accent">message</i>
+                            </h5>
+                        </div>
+                    </section>
+                    <button class="ghost">
+                        <i class="material-symbols-rounded">edit</i>
+                        Редактировать профиль
+                    </button>
+                </section>
+
+                <section class="card">
+                    <h5 class="ghost">О себе</h5>
+                    <h5 data-storage="user_tutor_profile.about_text" class="ghost"></h5>
+                </section>
+
+                <section class="card">
+                    <header>
+                        <nav>
+                            <h5 class="ghost">Прайс - лист</h5>
+                            <button class="link">Изменить</button>
+                        </nav>
+                    </header>
+                    <h5 data-storage="user_tutor_profile.about_text" class="ghost"></h5>
+                </section>
+            </section>
+
+            <section>
+                <section class="card">
+                    <header>
+                        <nav>
+                            <h3>
+                                <i class="material-symbols-rounded accent">calendar_today</i>
+                                Ближайшие занятия
+                            </h3>
+                            <span>2</span>
+                        </nav>
+                        <hr />
+                    </header>
+
+                    <article>
+                        <div>
+                            <strong>17:00</strong>
+                            <span>60мин</span>
+                        </div>
+                        <div>
+                            <strong>Белорус Егор А.</strong>
+                            <p>
+                                <i class="material-symbols-rounded">menu_book</i>
+                                Математика
+                                <i class="material-symbols-rounded">calendar_today</i>
+                                Вт, 11 июня
+                            </p>
+                        </div>
+                        <strong>2 500 ₽</strong>
+                    </article>
+
+                    <article>
+                        <div>
+                            <strong>16:00</strong>
+                            <span>90мин</span>
+                        </div>
+                        <div>
+                            <strong>Смирнова А. В.</strong>
+                            <span>Пробное</span>
+                            <p>
+                                <i class="material-symbols-rounded">menu_book</i>
+                                Физика
+                                <i class="material-symbols-rounded">calendar_today</i>
+                                Чт, 13 июня
+                            </p>
+                        </div>
+                        <strong>Бесплатно</strong>
+                    </article>
+                </section>
+
+                <section class="card">
+                    <header>
+                        <nav>
+                            <h3>
+                                <i class="material-symbols-rounded accent">star</i>
+                                Рекомендуемые репетиторы
+                            </h3>
+                            <a href="#" class="link">Все →</a>
+                        </nav>
+                        <hr />
+                    </header>
+
+                    <article>
+                        <div>
+                            <span>Б</span>
+                        </div>
+                        <div>
+                            <strong>Белорус Егор А.</strong>
+                            <p>
+                                <i class="material-symbols-rounded">location_on</i>
+                                Математика, Физика
+                            </p>
+                        </div>
+                        <div>
+                            <p>
+                                <i class="material-symbols-rounded">star</i>
+                                4.9 (127)
+                            </p>
+                            <strong>2 500 ₽/урок</strong>
+                        </div>
+                    </article>
+
+                    <article>
+                        <div>
+                            <span>С</span>
+                        </div>
+                        <div>
+                            <strong>Смирнова А. В.</strong>
+                            <p>
+                                <i class="material-symbols-rounded">location_on</i>
+                                Физика
+                            </p>
+                        </div>
+                        <div>
+                            <p>
+                                <i class="material-symbols-rounded">star</i>
+                                4.8 (84)
+                            </p>
+                            <strong>2 800 ₽/урок</strong>
+                        </div>
+                    </article>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer data-template="footer"></footer>
+</body>

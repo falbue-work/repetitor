@@ -1,10 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from fastapi_users.password import PasswordHelper
+from sqlalchemy.orm import selectinload
 from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import (
     Cities,
     Grades,
+    Schedules,
     TutorServices,
     Tutors,
     Users,
@@ -13,7 +15,14 @@ from app.models import (
     Categories,
 )
 from app.database import get_async_session
-from app.schemas.tutors import TutorCreateSchema
+from app.schemas.tutors import (
+    GradeRead,
+    ScheduleRead,
+    ServiceRead,
+    TutorCreateSchema,
+    TutorFullRead,
+    TutorSubjectRead,
+)
 from app.services.auth import current_active_user
 
 router = APIRouter()
@@ -39,7 +48,6 @@ async def _get_or_create_user(data: TutorCreateSchema, session: AsyncSession) ->
     user = result.scalar_one_or_none()
 
     if user:
-        # Обновляем данные и повышаем роль
         user.first_name = data.first_name
         user.last_name = data.last_name
         user.patronymic = data.patronymic
@@ -70,6 +78,61 @@ async def _get_or_create_user(data: TutorCreateSchema, session: AsyncSession) ->
     return user
 
 
+@router.get(
+    "/me",
+    response_model=TutorFullRead,
+    summary="Мой профиль",
+)
+async def get_my_tutor_profile(
+    user=Depends(current_active_user),
+    session: AsyncSession = Depends(get_async_session),
+):
+    if user.role != "tutor":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Доступ только для репетиторов",
+        )
+
+    stmt = (
+        select(Tutors)
+        .where(Tutors.user_id == user.id)
+        .options(
+            selectinload(Tutors.grades).selectinload(TutorGrades.grade),
+            selectinload(Tutors.subjects).selectinload(TutorSubjects.category),
+            selectinload(Tutors.subjects).selectinload(TutorSubjects.services),
+            selectinload(Tutors.subjects)
+            .selectinload(TutorSubjects.schedules)
+            .selectinload(Schedules.booking),
+        )
+    )
+
+    result = await session.execute(stmt)
+    tutor = result.scalar_one_or_none()
+
+    if not tutor:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Профиль репетитора не найден",
+        )
+
+    return TutorFullRead(
+        **tutor.model_dump(),
+        grades=[GradeRead.model_validate(item.grade) for item in tutor.grades],
+        subjects=[
+            TutorSubjectRead(
+                category_id=subject.category.id,
+                category_name=subject.category.name,
+                base_price=subject.base_price,
+                description=subject.description,
+                is_active=subject.is_active,
+                services=[ServiceRead.model_validate(s) for s in subject.services],
+                schedules=[ScheduleRead.model_validate(s) for s in subject.schedules],
+            )
+            for subject in tutor.subjects
+        ],
+    )
+
+
 @router.post(
     "/create",
     status_code=status.HTTP_201_CREATED,
@@ -84,10 +147,7 @@ async def create_tutor(
     data: TutorCreateSchema,
     session: AsyncSession = Depends(get_async_session),
 ):
-    # 1. Создаём или обновляем пользователя
     user = await _get_or_create_user(data, session)
-
-    # 2. Проверяем, нет ли уже профиля репетитора у этого пользователя
     existing_tutor = await session.execute(
         select(Tutors).where(Tutors.user_id == user.id)
     )
@@ -97,7 +157,6 @@ async def create_tutor(
             detail="Профиль репетитора для этого пользователя уже существует",
         )
 
-    # 3. Берём дефолтный город (в будущем можно передавать city_id в запросе)
     city = await session.execute(select(Cities).where(Cities.id == DEFAULT_CITY_ID))
     if not city.scalar_one_or_none():
         raise HTTPException(
@@ -105,7 +164,6 @@ async def create_tutor(
             detail="Город по умолчанию не найден",
         )
 
-    # 4. Создаём профиль репетитора
     tutor = Tutors(
         user_id=user.id,
         city_id=DEFAULT_CITY_ID,
@@ -117,7 +175,6 @@ async def create_tutor(
     session.add(tutor)
     await session.flush()
 
-    # 5. Проверяем что category_id существуют
     category_ids = list(data.subjects.keys())
     if category_ids:
         cats_result = await session.execute(
@@ -131,7 +188,6 @@ async def create_tutor(
                 detail=f"Категории не найдены: {sorted(missing)}",
             )
 
-    # 6. Собираем все уникальные названия классов и загружаем из БД
     all_grade_names: set[str] = set()
     for subject_data in data.subjects.values():
         all_grade_names.update(subject_data.grades)
@@ -143,7 +199,6 @@ async def create_tutor(
         )
         grades_map = {g.name: g for g in grades_result.scalars().all()}
 
-    # 7. TutorGrades — дедуплицировано по всем предметам
     created_grade_ids: set[int] = set()
     for grade_name in all_grade_names:
         grade = grades_map.get(grade_name)
@@ -152,7 +207,6 @@ async def create_tutor(
         session.add(TutorGrades(tutor_id=tutor.id, grade_id=grade.id))
         created_grade_ids.add(grade.id)
 
-    # 8. TutorSubjects + TutorServices
     for category_id, subject_data in data.subjects.items():
         tutor_subject = TutorSubjects(tutor_id=tutor.id, category_id=category_id)
         session.add(tutor_subject)
@@ -192,7 +246,6 @@ async def search_tutors(
     if query:
         stmt = stmt.where(Tutors.fio.ilike(f"%{query}%"))  # pyright: ignore[reportAttributeAccessIssue]
 
-    # Алгоритм ранжирования: Онлайн > Рейтинг > Свежесть
     stmt = stmt.order_by(
         Tutors.is_online.desc(),  # type: ignore
         Tutors.rating.desc(),  # type: ignore

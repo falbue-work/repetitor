@@ -3,6 +3,7 @@ from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Categories, Users
 from app.database import get_async_session
+from app.schemas.categories import CategoriesCreate, CategoriesRead
 from app.services.auth import current_active_user
 
 router = APIRouter()
@@ -33,16 +34,22 @@ async def get_category_by_slug(
     return cat
 
 
-@router.post("/", response_model=Categories, status_code=status.HTTP_201_CREATED)
+@router.post("/", response_model=CategoriesRead, status_code=status.HTTP_201_CREATED)
 async def create_category(
-    category: Categories,
+    category: CategoriesCreate,
     admin: Users = Depends(get_admin),
     session: AsyncSession = Depends(get_async_session),
 ):
-    session.add(category)
+    db_category = Categories(
+        slug=category.slug,
+        name=category.name,
+        default_price=category.default_price,
+    )
+
+    session.add(db_category)
     await session.commit()
-    await session.refresh(category)
-    return category
+    await session.refresh(db_category)
+    return db_category
 
 
 @router.patch("/{category_id}", response_model=Categories)

@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends
+from sqlalchemy.orm import selectinload
 from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -20,9 +21,17 @@ async def get_my_full_profile(
     user: Users = Depends(current_active_user),
     session: AsyncSession = Depends(get_async_session),
 ):
-    statement = select(Users).where(Users.id == user.id)
+    # Добавляем загрузку связанных данных
+    statement = (
+        select(Users)
+        .where(Users.id == user.id)
+        .options(selectinload(Users.tutor_profile))
+    )
+
     result = await session.execute(statement)
-    return result.scalar_one()
+    db_user = result.scalar_one()
+
+    return db_user
 
 
 @router.patch(

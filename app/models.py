@@ -67,11 +67,11 @@ class Categories(SQLModel, table=True):
     slug: str = Field(unique=True, index=True)
     name: str = Field(index=True)
     default_price: float = Field(default=0.0)
+
     meta_data: dict | None = Field(default=None, sa_column=Column(JSON))
 
     tutor_subjects: list["TutorSubjects"] = Relationship(back_populates="category")
     media_items: list["Media"] = Relationship(back_populates="subject")
-    bookings: list["Bookings"] = Relationship(back_populates="subject_category")
 
 
 class Grades(SQLModel, table=True):
@@ -91,20 +91,29 @@ class Tutors(SQLModel, table=True):
     is_online: bool = Field(default=False, index=True)
     rating: float = Field(default=0.0)
     created_at: datetime = Field(default_factory=utcnow)
-    user: "Users" = Relationship(back_populates="tutor_profile")
-    city: Cities = Relationship(back_populates="tutors")
-    subjects: list["TutorSubjects"] = Relationship(back_populates="tutor")
-    grades: list["TutorGrades"] = Relationship(back_populates="tutor")
-    media: list["Media"] = Relationship(back_populates="tutor")
-    schedules: list["Schedules"] = Relationship(back_populates="tutor")
-    qa_items: list["QAItems"] = Relationship(back_populates="tutor")
+
     experience: ExperienceEnum | None = Field(
         default=None, sa_column=Column(SAEnum(ExperienceEnum))
     )
+
     status: TutorStatusEnum | None = Field(
         default=None, sa_column=Column(SAEnum(TutorStatusEnum))
     )
+
     education_place: str | None = None
+
+    user: "Users" = Relationship(back_populates="tutor_profile")
+    city: "Cities" = Relationship(back_populates="tutors")
+
+    tutor_subjects: list["TutorSubjects"] = Relationship(
+        back_populates="tutor", sa_relationship_kwargs={"cascade": "all, delete-orphan"}
+    )
+
+    grades: list["TutorGrades"] = Relationship(back_populates="tutor")
+    media: list["Media"] = Relationship(back_populates="tutor")
+    qa_items: list["QAItems"] = Relationship(back_populates="tutor")
+
+    subjects: list["TutorSubjects"] = Relationship(back_populates="tutor")
 
 
 class Users(SQLModel, table=True):
@@ -129,26 +138,28 @@ class Users(SQLModel, table=True):
 
 class Bookings(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
+
     schedule_id: int = Field(foreign_key="schedules.id", unique=True, index=True)
 
     student_id: int | None = Field(default=None, foreign_key="users.id", index=True)
     guest_name: str | None = Field(default=None, sa_column=Column(String(100)))
 
-    subject_id: int = Field(foreign_key="categories.id")
     created_at: datetime = Field(default_factory=utcnow)
 
     schedule: "Schedules" = Relationship(back_populates="booking")
-    student: Users | None = Relationship(back_populates="bookings")
-    subject_category: Categories = Relationship(back_populates="bookings")
+    student: "Users" = Relationship(back_populates="bookings")
 
 
 class Schedules(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
-    tutor_id: int = Field(foreign_key="tutors.id", index=True)
-    schedule_date: date = Field(index=True)
 
-    start_time: time = Field()
-    end_time: time = Field()
+    tutor_subject_id: int = Field(
+        foreign_key="tutorsubjects.id", index=True, nullable=False
+    )
+
+    schedule_date: date = Field(index=True)
+    start_time: time
+    end_time: time
 
     status: ScheduleStatusEnum = Field(
         default=ScheduleStatusEnum.free,
@@ -158,8 +169,12 @@ class Schedules(SQLModel, table=True):
         ),
     )
 
-    tutor: "Tutors" = Relationship(back_populates="schedules")
-    booking: Bookings | None = Relationship(back_populates="schedule")
+    tutor_subject: "TutorSubjects" = Relationship(back_populates="schedules")
+
+    booking: "Bookings" = Relationship(
+        back_populates="schedule",
+        sa_relationship_kwargs={"uselist": False, "cascade": "all, delete-orphan"},
+    )
 
 
 class Media(SQLModel, table=True):
@@ -180,9 +195,19 @@ class TutorSubjects(SQLModel, table=True):
     tutor_id: int = Field(foreign_key="tutors.id", index=True)
     category_id: int = Field(foreign_key="categories.id", index=True)
 
+    base_price: float | None = Field(default=None)
+    description: str | None = None
+    is_active: bool = Field(default=True)
+
     tutor: "Tutors" = Relationship(back_populates="subjects")
-    category: Categories = Relationship(back_populates="tutor_subjects")
+    category: "Categories" = Relationship(back_populates="tutor_subjects")
+
     services: list["TutorServices"] = Relationship(back_populates="tutor_subject")
+
+    schedules: list["Schedules"] = Relationship(
+        back_populates="tutor_subject",
+        sa_relationship_kwargs={"cascade": "all, delete-orphan"},
+    )
 
 
 class TutorGrades(SQLModel, table=True):
