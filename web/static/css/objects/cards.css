@@ -40,7 +40,7 @@
 }
 
 .card form {
-    background-color: nonde;
+    background-color: none;
     box-shadow: none;
 }
 
@@ -71,4 +71,247 @@ article > header > nav {
     gap: calc(var(--gap) * 2);
     align-items: center;
     justify-content: normal;
+}
+
+/* =====================================================
+   A) Карточка репетитора — #tutors-list
+   ===================================================== */
+
+#tutors-list > article {
+    gap: calc(var(--gap) * 2);
+}
+
+/* --- Аватар --- */
+#tutors-list > article > header > nav > figure {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+#tutors-list > article > header > nav > figure img {
+    width: 64px;
+    height: 64px;
+    min-width: unset;
+    min-height: unset;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Зелёная онлайн-точка */
+#tutors-list > article > header > nav > figure > span {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--green-haze);
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    display: block;
+}
+
+/* Колонка: имя / опыт / рейтинг / теги */
+#tutors-list > article > header > nav > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--gap) / 2);
+}
+
+/* Теги предметов */
+#tutors-list > article > header nav > nav > span {
+    background: var(--scandal);
+    color: var(--accent);
+    border-radius: calc(var(--border-radius) / 2);
+    padding: 2px 8px;
+    font-size: var(--h6);
+    font-weight: 500;
+}
+
+/* --- Стрип медиа --- */
+#tutors-list > article > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+#tutors-list > article > section > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+/* Горизонтальный скролл */
+#tutors-list > article > section > div {
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    scrollbar-width: thin;
+    padding-bottom: calc(var(--gap) / 2);
+}
+
+/* Миниатюра 180×120 */
+#tutors-list > article > section > div > figure {
+    position: relative;
+    flex-shrink: 0;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+#tutors-list > article > section > div > figure img {
+    width: 180px;
+    height: 120px;
+    min-width: unset;
+    min-height: unset;
+    object-fit: cover;
+    display: block;
+}
+
+/* Лайки — оверлей, левый верхний угол */
+#tutors-list > article > section > div > figure > span {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--white);
+    border-radius: calc(var(--border-radius) / 2);
+    padding: 2px 6px;
+    font-size: var(--h6);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Кнопка play по центру (для видео) */
+#tutors-list > article > section > div > figure > i {
+    position: absolute;
+    top: 60px; /* половина высоты img */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    font-size: 36px !important;
+    pointer-events: none;
+}
+
+#tutors-list > article > section > div > figure > figcaption {
+    padding: calc(var(--gap) / 2) 0;
+}
+
+/* --- Подвал карточки --- */
+#tutors-list > article > footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--gap);
+}
+
+#tutors-list > article > footer > div {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+}
+
+/* --- Ссылка "Подробнее" с разделителем --- */
+#tutors-list > article > a {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--gap);
+    color: var(--accent);
+    font-weight: 500;
+}
+
+#tutors-list > article > a > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* =====================================================
+   B) Зона загрузки медиа — [data-upload-zone]
+   ===================================================== */
+
+[data-upload-zone] {
+    border: 2px dashed var(--border-color-active);
+    border-radius: var(--border-radius);
+    padding: calc(var(--padding) * 1.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap);
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+[data-upload-zone]:hover,
+[data-upload-zone].drag-over {
+    background-color: var(--feta);
+    border-color: var(--accent);
+}
+
+[data-upload-zone] > i {
+    font-size: 40px !important;
+    color: var(--accent);
+}
+
+/* =====================================================
+   C) Сетка медиа дашборда — #media-grid
+   ===================================================== */
+
+#media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--gap);
+}
+
+#media-grid > figure {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--feta);
+    border-radius: calc(var(--border-radius) / 2);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+#media-grid > figure > div {
+    position: relative;
+}
+
+#media-grid > figure > div > img {
+    width: 100%;
+    height: 140px;
+    min-width: unset;
+    min-height: unset;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+    box-shadow: none;
+}
+
+#media-grid > figure > div > i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    font-size: 32px !important;
+    pointer-events: none;
+}
+
+#media-grid > figure > figcaption {
+    padding: calc(var(--padding) / 2);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) / 2);
 }

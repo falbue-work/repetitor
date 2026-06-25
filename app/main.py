@@ -1,4 +1,8 @@
+import os
+from pathlib import Path
+
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from scalar_fastapi import get_scalar_api_reference
 
 from app.database import create_db_and_tables
@@ -19,6 +23,11 @@ from app.services.auth import auth_backend, fastapi_users
 from app.utils.config import config
 from fastapi import FastAPI
 
+BASE_DIR = Path(__file__).resolve().parent
+UPLOAD_DIR = BASE_DIR / "uploads"
+UPLOAD_DIR.mkdir(exist_ok=True)
+
+
 app = FastAPI(
     title="repetitor.my",
     description="Поиск репетиторов онлайн",
@@ -26,6 +35,8 @@ app = FastAPI(
     docs_url=None,
     redoc_url=None,
 )
+
+app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 app.add_middleware(
     CORSMiddleware,

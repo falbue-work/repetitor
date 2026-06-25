@@ -9,6 +9,7 @@ from app.models import (
     ServiceTypeEnum,
     TutorStatusEnum,
 )
+from app.schemas.media import MediaRead
 from app.schemas.users import UserRead
 
 # =========================================================
@@ -172,3 +173,4 @@ class TutorFullRead(TutorBaseRead):
 
     grades: list[GradeRead] = Field(default_factory=list)
     subjects: list[TutorSubjectRead] = Field(default_factory=list)
+    media: list[MediaRead] = Field(default_factory=list)

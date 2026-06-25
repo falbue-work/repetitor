@@ -17,6 +17,7 @@ from app.models import (
     TutorSubjects,
     Users,
 )
+from app.schemas.media import MediaRead
 from app.schemas.reactions import RecommendResponse
 from app.schemas.tutors import (
     GradeRead,
@@ -114,11 +115,13 @@ def _build_tutor_full_read(tutor: Tutors) -> TutorFullRead:
             )
             for subject in tutor.subjects
         ],
+        media=[MediaRead.model_validate(m) for m in tutor.media],
     )
 
 
 TUTOR_FULL_OPTIONS = [
     selectinload(Tutors.user),
+    selectinload(Tutors.media),
     selectinload(Tutors.grades).selectinload(TutorGrades.grade),
     selectinload(Tutors.subjects).selectinload(TutorSubjects.category),
     selectinload(Tutors.subjects).selectinload(TutorSubjects.services),
