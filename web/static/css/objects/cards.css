@@ -1,7 +1,7 @@
 .card-list {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--gap)*4);
+    gap: calc(var(--gap) * 4);
     align-items: stretch;
 }
 
@@ -19,7 +19,7 @@
     min-width: 200px;
 }
 
-.card>header {
+.card > header {
     display: flex;
     flex-direction: column;
     gap: var(--gap);
@@ -27,7 +27,7 @@
     text-align: center;
 }
 
-.card>div {
+.card > div {
     display: flex;
     flex-direction: column;
     gap: var(--gap);
@@ -35,11 +35,40 @@
     text-align: center;
 }
 
-.card>header:has(hr) {
+.card > header:has(hr) {
     align-items: start;
 }
 
 .card form {
     background-color: nonde;
     box-shadow: none;
+}
+
+section > article {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) * 4);
+    margin: calc(var(--gap) * 4) 0;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: var(--padding);
+}
+
+article > header {
+    display: flex;
+    gap: var(--gap);
+    justify-content: space-between;
+    align-items: center;
+}
+article > header > nav {
+    display: flex;
+    gap: calc(var(--gap) * 2);
+    align-items: center;
+    justify-content: normal;
 }

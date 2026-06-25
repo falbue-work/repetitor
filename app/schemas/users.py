@@ -1,7 +1,6 @@
 from fastapi_users import schemas
 from sqlmodel import SQLModel
 from datetime import datetime
-from app.schemas.tutors import TutorsRead
 
 
 class UserRead(SQLModel):

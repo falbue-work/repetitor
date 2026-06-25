@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from fastapi_users.password import PasswordHelper
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import selectinload, joinedload
 from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import (
@@ -23,6 +23,7 @@ from app.schemas.tutors import (
     TutorFullRead,
     TutorSubjectRead,
 )
+from app.schemas.users import UserRead
 from app.services.auth import current_active_user
 
 router = APIRouter()
@@ -228,7 +229,7 @@ async def create_tutor(
     return {"ok": True, "tutor_id": tutor.id, "user_id": user.id}
 
 
-@router.get("/", response_model=list[Tutors], summary="Поиск репетитора")
+@router.get("/", response_model=list[TutorFullRead], summary="Поиск репетитора")
 async def search_tutors(
     city_id: int | None = Query(None, description="ID города"),
     category_id: int | None = Query(None, description="ID предмета"),
@@ -236,24 +237,66 @@ async def search_tutors(
     query: str | None = Query(None, description="Поиск по ФИО"),
     session: AsyncSession = Depends(get_async_session),
 ):
-    stmt = select(Tutors)
+    stmt = select(Tutors).options(
+        joinedload(Tutors.user),
+        joinedload(Tutors.tutor_subjects).joinedload(TutorSubjects.category),
+        joinedload(Tutors.tutor_subjects).joinedload(TutorSubjects.services),
+        joinedload(Tutors.tutor_subjects)
+        .joinedload(TutorSubjects.schedules)
+        .joinedload(Schedules.booking),
+        joinedload(Tutors.grades).joinedload(TutorGrades.grade),
+    )
+
     if city_id:
         stmt = stmt.where(Tutors.city_id == city_id)
     if category_id:
-        stmt = stmt.join(TutorSubjects).where(TutorSubjects.category_id == category_id)
+        stmt = stmt.join(TutorSubjects, Tutors.id == TutorSubjects.tutor_id).where(
+            TutorSubjects.category_id == category_id
+        )
     if grade_id:
-        stmt = stmt.join(TutorGrades).where(TutorGrades.grade_id == grade_id)
+        stmt = stmt.join(TutorGrades, Tutors.id == TutorGrades.tutor_id).where(
+            TutorGrades.grade_id == grade_id
+        )
     if query:
-        stmt = stmt.where(Tutors.fio.ilike(f"%{query}%"))  # pyright: ignore[reportAttributeAccessIssue]
+        stmt = stmt.join(Tutors.user).where(
+            or_(
+                Users.first_name.ilike(f"%{query}%"),
+                Users.last_name.ilike(f"%{query}%"),
+                Users.patronymic.ilike(f"%{query}%"),
+            )
+        )
 
     stmt = stmt.order_by(
-        Tutors.is_online.desc(),  # type: ignore
-        Tutors.rating.desc(),  # type: ignore
-        Tutors.created_at.desc(),  # pyright: ignore[reportAttributeAccessIssue]
+        Tutors.is_online.desc(),
+        Tutors.rating.desc(),
+        Tutors.created_at.desc(),
     ).distinct()
 
     result = await session.execute(stmt)
-    return list(result.scalars().all())
+    tutors = result.unique().scalars().all()
+
+    return [
+        TutorFullRead(
+            **tutor.model_dump(),
+            user=UserRead.model_validate(tutor.user),
+            grades=[GradeRead.model_validate(item.grade) for item in tutor.grades],
+            subjects=[
+                TutorSubjectRead(
+                    category_id=subject.category.id,
+                    category_name=subject.category.name,
+                    base_price=subject.base_price,
+                    description=subject.description,
+                    is_active=subject.is_active,
+                    services=[ServiceRead.model_validate(s) for s in subject.services],
+                    schedules=[
+                        ScheduleRead.model_validate(s) for s in subject.schedules
+                    ],
+                )
+                for subject in tutor.tutor_subjects
+            ],
+        )
+        for tutor in tutors
+    ]
 
 
 @router.get(

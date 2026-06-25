@@ -15,8 +15,7 @@ a:not(:has(div)) {
     text-decoration: none;
 }
 
-button[type="submit"],
-button[type="button"] {
+button[type="submit"] {
     width: 100%;
     font-size: var(--h4);
     margin: var(--gap) 0;

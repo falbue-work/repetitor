@@ -9,6 +9,7 @@ from app.models import (
     ServiceTypeEnum,
     ScheduleStatusEnum,
 )
+from app.schemas.users import UserRead
 
 # =========================================================
 # CREATE SCHEMAS
@@ -144,6 +145,7 @@ class TutorsRead(TutorBaseRead):
 
 
 class TutorFullRead(TutorBaseRead):
-    grades: list[GradeRead] = Field(default_factory=list)
+    user: UserRead
 
+    grades: list[GradeRead] = Field(default_factory=list)
     subjects: list[TutorSubjectRead] = Field(default_factory=list)
