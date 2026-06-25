@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from scalar_fastapi import get_scalar_api_reference
 
 from app.database import create_db_and_tables
 from app.routers import (
@@ -22,6 +23,8 @@ app = FastAPI(
     title="repetitor.my",
     description="Поиск репетиторов онлайн",
     version="1.0.0",
+    docs_url=None,
+    redoc_url=None,
 )
 
 app.add_middleware(
@@ -38,6 +41,14 @@ def on_startup():
     create_db_and_tables()
 
 
+@app.get("/docs", include_in_schema=False)
+async def scalar_html():
+    return get_scalar_api_reference(
+        openapi_url=app.openapi_url,
+        title=app.title,
+    )
+
+
 app.include_router(
     fastapi_users.get_auth_router(auth_backend),
     prefix=f"{config.API_PREFIX}/auth/jwt",
@@ -45,13 +56,13 @@ app.include_router(
 )
 
 app.include_router(
-    fastapi_users.get_register_router(UserRead, UserCreate),
+    fastapi_users.get_register_router(UserRead, UserCreate),  # type: ignore
     prefix=f"{config.API_PREFIX}/auth",
     tags=["auth"],
 )
 
 app.include_router(
-    fastapi_users.get_users_router(UserRead, UserUpdate),
+    fastapi_users.get_users_router(UserRead, UserUpdate),  # type: ignore
     prefix=f"{config.API_PREFIX}/users",
     tags=["Пользователи"],
 )
