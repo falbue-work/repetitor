@@ -1,6 +1,7 @@
+from datetime import datetime
+
 from fastapi_users import schemas
 from sqlmodel import SQLModel
-from datetime import datetime
 
 
 class UserRead(SQLModel):
@@ -32,5 +33,8 @@ class UserUpdate(schemas.BaseUserUpdate):
 
 
 class UserUpdateMe(SQLModel):
-    first_name: str
+    first_name: str | None = None
+    last_name: str | None = None
+    patronymic: str | None = None
     phone: str | None = None
+    telegram_username: str | None = None

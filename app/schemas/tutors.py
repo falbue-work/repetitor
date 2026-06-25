@@ -1,13 +1,13 @@
 from datetime import date, datetime, time
 
 from pydantic import BaseModel, EmailStr, field_validator
-from sqlmodel import SQLModel, Field
+from sqlmodel import Field, SQLModel
 
 from app.models import (
     ExperienceEnum,
-    TutorStatusEnum,
-    ServiceTypeEnum,
     ScheduleStatusEnum,
+    ServiceTypeEnum,
+    TutorStatusEnum,
 )
 from app.schemas.users import UserRead
 
@@ -50,10 +50,38 @@ class TutorCreateSchema(BaseModel):
 
     @field_validator("password")
     @classmethod
-    def password_min_length(cls, value: str):
+    def password_min_length(cls, value: str) -> str:
         if len(value) < 6:
             raise ValueError("Пароль должен содержать не менее 6 символов")
         return value
+
+
+# =========================================================
+# UPDATE SCHEMAS
+# =========================================================
+
+
+class TutorUpdateMe(BaseModel):
+    """Поля, которые репетитор может изменить сам."""
+
+    about_text: str | None = None
+    experience: ExperienceEnum | None = None
+    status: TutorStatusEnum | None = None
+    education_place: str | None = None
+    city_id: int | None = None
+
+
+class TutorAdminUpdate(BaseModel):
+    """Поля, которые может изменить администратор."""
+
+    about_text: str | None = None
+    experience: ExperienceEnum | None = None
+    status: TutorStatusEnum | None = None
+    education_place: str | None = None
+    city_id: int | None = None
+    is_online: bool | None = None
+    rating: float | None = None
+    avatar_url: str | None = None
 
 
 # =========================================================
@@ -96,7 +124,6 @@ class ScheduleRead(SQLModel):
     start_time: time
     end_time: time
     status: ScheduleStatusEnum
-
     booking: BookingRead | None = None
 
     class Config:
@@ -128,20 +155,16 @@ class TutorBaseRead(SQLModel):
 
     is_online: bool = False
     rating: float = 0
-
-    created_at: datetime
+    recommendations_count: int = 0
 
     experience: ExperienceEnum | None = None
     status: TutorStatusEnum | None = None
-
     education_place: str | None = None
+
+    created_at: datetime
 
     class Config:
         from_attributes = True
-
-
-class TutorsRead(TutorBaseRead):
-    pass
 
 
 class TutorFullRead(TutorBaseRead):

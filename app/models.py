@@ -1,7 +1,9 @@
-from datetime import datetime, date, time, timezone
+from datetime import date, datetime, time, timezone
 from enum import Enum
-from sqlmodel import SQLModel, Field, Relationship, Column
-from sqlalchemy import JSON, Enum as SAEnum, String, Boolean
+
+from sqlalchemy import JSON, Boolean, String, UniqueConstraint
+from sqlalchemy import Enum as SAEnum
+from sqlmodel import Column, Field, Relationship, SQLModel
 
 
 def utcnow() -> datetime:
@@ -101,19 +103,20 @@ class Tutors(SQLModel, table=True):
     )
 
     education_place: str | None = None
+    recommendations_count: int = Field(default=0)
 
     user: "Users" = Relationship(back_populates="tutor_profile")
     city: "Cities" = Relationship(back_populates="tutors")
 
-    tutor_subjects: list["TutorSubjects"] = Relationship(
-        back_populates="tutor", sa_relationship_kwargs={"cascade": "all, delete-orphan"}
+    subjects: list["TutorSubjects"] = Relationship(
+        back_populates="tutor",
+        sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
 
     grades: list["TutorGrades"] = Relationship(back_populates="tutor")
     media: list["Media"] = Relationship(back_populates="tutor")
     qa_items: list["QAItems"] = Relationship(back_populates="tutor")
-
-    subjects: list["TutorSubjects"] = Relationship(back_populates="tutor")
+    recommendations: list["TutorRecommendation"] = Relationship(back_populates="tutor")
 
 
 class Users(SQLModel, table=True):
@@ -185,9 +188,11 @@ class Media(SQLModel, table=True):
     title: str = Field(default="Материал")
     subject_id: int | None = Field(default=None, foreign_key="categories.id")
     published_at: datetime = Field(default_factory=utcnow, index=True)
+    likes_count: int = Field(default=0)
 
     tutor: "Tutors" = Relationship(back_populates="media")
     subject: Categories | None = Relationship(back_populates="media_items")
+    likes: list["MediaLike"] = Relationship(back_populates="media")
 
 
 class TutorSubjects(SQLModel, table=True):
@@ -251,3 +256,41 @@ class TutorServices(SQLModel, table=True):
     lessons_count: int | None = None
     price: float = Field(default=0)
     tutor_subject: "TutorSubjects" = Relationship(back_populates="services")
+
+
+class MediaLike(SQLModel, table=True):
+    """
+    Лайк на медиа-материал репетитора.
+    Для авторизованных — уникальность по (media_id, user_id).
+    Для гостей — уникальность по (media_id, ip_address) проверяется на уровне приложения.
+    """
+
+    __table_args__ = (
+        UniqueConstraint("media_id", "user_id", name="uq_medialike_user"),
+    )
+
+    id: int = Field(default=None, primary_key=True)
+    media_id: int = Field(foreign_key="media.id", index=True)
+    user_id: int | None = Field(default=None, foreign_key="users.id", index=True)
+    ip_address: str | None = Field(default=None, sa_column=Column(String(45)))
+    created_at: datetime = Field(default_factory=utcnow)
+
+    media: "Media" = Relationship(back_populates="likes")
+
+
+class TutorRecommendation(SQLModel, table=True):
+    """
+    Рекомендация репетитора (кнопка «палец вверх»).
+    Для авторизованных — уникальность по (tutor_id, user_id).
+    Для гостей — уникальность по (tutor_id, ip_address) проверяется на уровне приложения.
+    """
+
+    __table_args__ = (UniqueConstraint("tutor_id", "user_id", name="uq_tutorrec_user"),)
+
+    id: int = Field(default=None, primary_key=True)
+    tutor_id: int = Field(foreign_key="tutors.id", index=True)
+    user_id: int | None = Field(default=None, foreign_key="users.id", index=True)
+    ip_address: str | None = Field(default=None, sa_column=Column(String(45)))
+    created_at: datetime = Field(default_factory=utcnow)
+
+    tutor: "Tutors" = Relationship(back_populates="recommendations")

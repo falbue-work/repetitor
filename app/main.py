@@ -1,23 +1,23 @@
-from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from scalar_fastapi import get_scalar_api_reference
 
 from app.database import create_db_and_tables
 from app.routers import (
     admin,
-    schedules,
-    tutors,
-    users,
     bookings,
     categories,
     cities,
     fake_activity,
     media,
     qa,
+    schedules,
+    tutors,
+    users,
 )
-from app.services.auth import fastapi_users, auth_backend
-from app.schemas.users import UserRead, UserCreate, UserUpdate
+from app.schemas.users import UserCreate, UserRead, UserUpdate
+from app.services.auth import auth_backend, fastapi_users
 from app.utils.config import config
+from fastapi import FastAPI
 
 app = FastAPI(
     title="repetitor.my",

@@ -1,17 +1,16 @@
-from fastapi import Depends, Request
-from fastapi_users import BaseUserManager, IntegerIDMixin, FastAPIUsers, schemas
-from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
+from fastapi_users import BaseUserManager, FastAPIUsers, IntegerIDMixin, schemas
 from fastapi_users.authentication import (
     AuthenticationBackend,
     BearerTransport,
     JWTStrategy,
 )
+from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Users
 from app.database import get_async_session
+from app.models import Users
 from app.utils import config
-
+from fastapi import Depends, Request
 
 ALLOWED_ROLES = {"user", "tutor"}
 SECRET = config.SECRET_KEY
@@ -61,3 +60,4 @@ auth_backend = AuthenticationBackend(
 
 fastapi_users = FastAPIUsers[Users, int](get_user_manager, [auth_backend])
 current_active_user = fastapi_users.current_user(active=True)
+current_user_optional = fastapi_users.current_user(active=True, optional=True)
