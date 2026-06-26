@@ -2,6 +2,12 @@ import api from "./api/clients.js";
 import notification from "/cdn/js/notification.js";
 import { spa } from "/cdn/js/utils/spa.js";
 
+const URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000"
+    : "https://api.repetitor.my";
+
 const experienceMap = {
   less_than_year: "Меньше года",
   one_three_years: "1–3 года",
@@ -27,7 +33,7 @@ function renderTutorCard(tutor) {
 
   const subjects = (tutor.subjects || [])
     .slice(0, 3)
-    .map((s) => `<span>${s.category_name}</span>`)
+    .map((s) => `<h5 class="placeholder">${s.category_name}</h4>`)
     .join("");
 
   const mediaItems = (tutor.media || []).slice(0, 8);
@@ -36,15 +42,17 @@ function renderTutorCard(tutor) {
       ? `
       <section>
         <header>
-          <h6>ПРИМЕРЫ РАБОТ</h6>
-          <span>⭐ ТОП</span>
+          <nav>
+            <h5 class="ghost">ПРИМЕРЫ РАБОТ</h5>
+            <h5 class="placeholder yellow"><i class="material-symbols-rounded">star</i> ТОП</h5>
+          </nav>
         </header>
         <div>
           ${mediaItems
             .map(
               (m) => `
             <figure>
-              <img src="${m.url}" alt="${m.title}" loading="lazy">
+              <img src="${URL}${m.url}" alt="${m.title}" loading="lazy">
               ${m.type === "video" ? '<i class="material-symbols-rounded">play_circle</i>' : ""}
               <span><i class="material-symbols-rounded">thumb_up</i>${m.likes_count ?? 0}</span>
               <figcaption>
@@ -67,10 +75,14 @@ function renderTutorCard(tutor) {
             ${tutor.is_online ? "<span></span>" : ""}
           </figure>
           <div>
-            <h4><b>${fullName}</b></h4>
-            <h5 class="ghost">Опыт: ${experienceMap[tutor.experience] || tutor.experience || "—"}</h5>
-            <h5>${renderStars(tutor.rating ?? 0)} ${tutor.rating ?? "—"} <span class="ghost">(${tutor.reviews_count ?? 0} отзывов)</span></h5>
-            <nav>${subjects}</nav>
+            <div>
+              <h4><b>${fullName}</b></h4>
+              <h5 class="ghost">Опыт: ${experienceMap[tutor.experience] || tutor.experience || "—"}</h5>
+            </div>
+            <div>
+              <h5>${renderStars(tutor.rating ?? 0)} ${tutor.rating ?? "—"} <span class="ghost">(${tutor.reviews_count ?? 0} отзывов)</span></h5>
+              <nav>${subjects}</nav>
+            </div>
           </div>
         </nav>
         <button type="button" class="ghost" data-recommend="${tutor.id}">
@@ -94,7 +106,7 @@ function renderTutorCard(tutor) {
 
       <a href="/tutors/${tutor.id}">
         <div>
-          <h5>Подробнее о репетиторе</h5>
+          <h5 class="link">Подробнее о репетиторе</h5>
           <i class="material-symbols-rounded">chevron_right</i>
         </div>
       </a>

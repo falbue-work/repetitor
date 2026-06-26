@@ -69,7 +69,7 @@ article > header {
 article > header > nav {
     display: flex;
     gap: calc(var(--gap) * 2);
-    align-items: center;
+    align-items: flex-start;
     justify-content: normal;
 }
 
@@ -77,38 +77,20 @@ article > header > nav {
    A) Карточка репетитора — #tutors-list
    ===================================================== */
 
-#tutors-list > article {
-    gap: calc(var(--gap) * 2);
-}
-
 /* --- Аватар --- */
-#tutors-list > article > header > nav > figure {
+/*#tutors-list > article > header > nav > figure {
     position: relative;
     width: 64px;
     height: 64px;
     flex-shrink: 0;
-}
+}*/
 
-#tutors-list > article > header > nav > figure img {
+#tutors-list > article > header img {
     width: 64px;
     height: 64px;
     min-width: unset;
     min-height: unset;
-    border-radius: 50%;
     object-fit: cover;
-}
-
-/* Зелёная онлайн-точка */
-#tutors-list > article > header > nav > figure > span {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    width: 12px;
-    height: 12px;
-    background-color: var(--green-haze);
-    border-radius: 50%;
-    border: 2px solid var(--white);
-    display: block;
 }
 
 /* Колонка: имя / опыт / рейтинг / теги */
@@ -116,43 +98,21 @@ article > header > nav {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: calc(var(--gap) / 2);
+    gap: calc(var(--gap));
 }
 
-/* Теги предметов */
-#tutors-list > article > header nav > nav > span {
-    background: var(--scandal);
-    color: var(--accent);
-    border-radius: calc(var(--border-radius) / 2);
-    padding: 2px 8px;
-    font-size: var(--h6);
-    font-weight: 500;
-}
-
-/* --- Стрип медиа --- */
-#tutors-list > article > section {
+#tutors-list > article > header > nav > div > div {
     display: flex;
     flex-direction: column;
-    gap: var(--gap);
+    gap: 0;
 }
 
-#tutors-list > article > section > header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 0;
-}
-
-/* Горизонтальный скролл */
-#tutors-list > article > section > div {
-    display: flex;
-    gap: var(--gap);
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    scrollbar-width: thin;
-    padding-bottom: calc(var(--gap) / 2);
+h5.placeholder {
+    background: var(--feta);
+    border: 2px solid var(--border-color);
+    padding: calc(var(--padding) / 6) calc(var(--padding) / 2);
+    border-radius: var(--border-radius);
+    color: var(--accent) !important;
 }
 
 /* Миниатюра 180×120 */
@@ -163,6 +123,10 @@ article > header > nav {
     display: flex;
     flex-direction: column;
     cursor: pointer;
+}
+
+#tutors-list > article > section > header {
+    margin-bottom: calc(var(--gap));
 }
 
 #tutors-list > article > section > div > figure img {
@@ -178,7 +142,7 @@ article > header > nav {
 #tutors-list > article > section > div > figure > span {
     position: absolute;
     top: 6px;
-    left: 6px;
+    right: 6px;
     background: rgba(0, 0, 0, 0.55);
     color: var(--white);
     border-radius: calc(var(--border-radius) / 2);
@@ -210,7 +174,11 @@ article > header > nav {
     justify-content: space-between;
     align-items: center;
     border-top: 1px solid var(--border-color);
-    padding-top: var(--gap);
+    padding: var(--gap);
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
 }
 
 #tutors-list > article > footer > div {

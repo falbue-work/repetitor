@@ -40,10 +40,10 @@ class FastApiUserClient {
     return !!this.getToken();
   }
 
-  saveUserData(userData) {
-    if (!userData || typeof userData !== "object") return;
-    Object.entries(userData).forEach(([key, value]) => {
-      const storageKey = this.userPrefix + key;
+  saveLocalData(prefix = "user", saveData) {
+    if (!saveData || typeof saveData !== "object") return;
+    Object.entries(saveData).forEach(([key, value]) => {
+      const storageKey = `${prefix}_${key}`;
       if (value === undefined || value === null) {
         localStorage.removeItem(storageKey);
         return;
@@ -97,7 +97,7 @@ class FastApiUserClient {
 
   async fetchCurrentUser() {
     const userData = await this.get("/users/me/full");
-    this.saveUserData(userData);
+    this.saveLocalData("user", userData);
     return userData;
   }
 
