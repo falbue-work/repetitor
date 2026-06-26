@@ -1,5 +1,7 @@
+import mimetypes
 import os
 import uuid
+from pathlib import Path
 
 from fastapi.responses import FileResponse
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +12,7 @@ from app.models import Media, MediaLike, MediaTypeEnum, Tutors, Users
 from app.schemas.media import MediaCreate, MediaRead
 from app.schemas.reactions import LikeResponse
 from app.services.auth import current_active_user, current_user_optional
+from app.utils.config import config
 from fastapi import (
     APIRouter,
     Depends,
@@ -23,8 +26,9 @@ from fastapi import (
 
 router = APIRouter()
 
-UPLOAD_DIR = "uploads"
-os.makedirs(UPLOAD_DIR, exist_ok=True)
+# Получаем путь из конфига
+UPLOAD_DIR = config.MEDIA_PATH
+Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
 
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 ALLOWED_VIDEO_TYPES = {"video/mp4", "video/webm"}
@@ -44,7 +48,7 @@ async def get_media(media: str):
     if ".." in media or media.startswith("/"):
         raise HTTPException(status_code=400, detail="Некорректное имя файла")
 
-    file_path = f"{UPLOAD_DIR} / {media}"
+    file_path = Path(UPLOAD_DIR) / media
 
     if not file_path.exists() or not file_path.is_file():
         raise HTTPException(status_code=404, detail="Медиа не найдено")

@@ -1,7 +1,8 @@
 import os
 from pathlib import Path
-from pydantic_settings import BaseSettings, SettingsConfigDict
+
 from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ConfigSettings(BaseSettings):
@@ -54,6 +55,11 @@ class ConfigSettings(BaseSettings):
     COOKIE_DOMAIN: str | None = Field(
         default=None,
         description="Для кросс-доменных куки",
+    )
+
+    MEDIA_PATH: str = Field(
+        default="app/uploads",
+        description="Папка для хранения загруженных медиа файлов",
     )
 
 
