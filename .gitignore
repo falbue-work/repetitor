@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 logs/
 fastapi/
+uploads/
 
 alembic/
 alembic.ini
