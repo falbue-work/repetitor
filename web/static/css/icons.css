@@ -25,6 +25,14 @@ h3 > i.material-symbols-rounded.accent {
     color: var(--white);
 }
 
+h2.material-symbols-rounded.plate {
+    font-size: var(--h2) !important;
+    background: var(--button);
+    padding: 12px;
+    border-radius: var(--border-radius);
+    color: var(--white);
+}
+
 i.material-symbols-rounded,
 span.material-symbols-rounded {
     font-size: 1.4rem !important;

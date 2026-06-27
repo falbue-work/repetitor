@@ -1,18 +1,14 @@
 {
-    "routes": [
-        {
-            "path": "/auth/tutor",
-            "page": "auth-tutor",
-            "seo": {
-                "title": "Life Message",
-                "description": "Анонимный чат в реальном времени",
-                "keywords": "chat, anonymous",
-                "author": "falbue",
-                "robots": "index, nofollow",
-                "ogTitle": "Life Message",
-                "ogDescription": "Общение в реальном времени!",
-                "ogImage": "/static/icons/og-image.png"
-            }
-        }
-    ]
+  "routes": [
+    {
+      "path": "/auth/tutor",
+      "page": "auth-tutor",
+      "seo": {}
+    },
+    {
+      "path": "/knowledge/how-to-choose",
+      "page": "useful/how_choose_tutor",
+      "seo": {}
+    }
+  ]
 }

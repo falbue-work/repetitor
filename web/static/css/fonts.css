@@ -21,7 +21,7 @@ h4 {
 h5 {
     font-size: var(--h5);
     font-weight: normal;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 h6 {
@@ -96,5 +96,5 @@ h6 .accent2,
 p .accent2 {
     color: var(--accent);
     background: var(--scandal-gradient);
-    border-radius: calc(var(--border-radius)/2);
+    border-radius: calc(var(--border-radius) / 2);
 }

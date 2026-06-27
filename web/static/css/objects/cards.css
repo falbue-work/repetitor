@@ -73,6 +73,21 @@ article > header > nav {
     justify-content: normal;
 }
 
+article > section > section {
+    display: flex;
+    gap: calc(var(--gap) * 2);
+    flex-wrap: wrap;
+}
+
+article > section > section > div {
+    flex: 1 1;
+    min-width: 300px;
+    width: 50%;
+    background-color: var(--feta);
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+}
+
 /* =====================================================
    A) Карточка репетитора — #tutors-list
    ===================================================== */
