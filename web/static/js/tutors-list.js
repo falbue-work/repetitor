@@ -16,6 +16,41 @@ const experienceMap = {
   ten_plus_years: "Более 10 лет",
 };
 
+const lessonTypes = {
+  lesson: "Урок",
+  ega: "ЕГЭ",
+  trial: "Пробный Урок",
+};
+
+function renderPriceList(tutor) {
+  let html = "";
+  const subjects = tutor.subjects || [];
+  for (const subject of subjects) {
+    for (const service of subject.services) {
+      const lessonType = service.service_type;
+      const lessonTypeLabel = lessonTypes[lessonType] || lessonType;
+      let price = service.price;
+      if (price === 0) {
+        price = "Бесплатно";
+      }
+      const lessonTime = service.duration_minutes;
+      let lessonTimeDisplay;
+      if (typeof lessonTime === "number") {
+        lessonTimeDisplay = lessonTime + " мин";
+      } else {
+        lessonTimeDisplay = lessonTime;
+      }
+      html += `
+        <nav>
+          <h5 class="ghost">${lessonTypeLabel} ${lessonTime} ${subject.category_name}</h5>
+          <h5><b>${price}</b></h5>
+        </nav>
+        `;
+    }
+  }
+  return html;
+}
+
 function renderStars(rating) {
   const full = Math.min(5, Math.max(0, Math.round(rating)));
   return "★".repeat(full) + "☆".repeat(5 - full);
@@ -104,12 +139,28 @@ function renderTutorCard(tutor) {
         </button>
       </footer>
 
-      <a href="/tutors/${tutor.id}">
-        <div>
+      <details>
+        <summary>
           <h5 class="link">Подробнее о репетиторе</h5>
-          <i class="material-symbols-rounded">chevron_right</i>
-        </div>
-      </a>
+          <i class="material-symbols-rounded accent">chevron_right</i>
+        </summary>
+        <section>
+          <div>
+            <h5><i class="material-symbols-rounded accent">school</i><b>Образование</b></h5>
+            <h5 class="ghost">${tutor.education_place}</h5>
+          </div>
+          <div>
+            <h5><i class="material-symbols-rounded accent">school</i><b>О себе</b></h5>
+            <h5 class="ghost">${tutor.about_text}</h5>
+          </div>
+          <div>
+            <h5><i class="material-symbols-rounded accent">currency_ruble</i><b>Прайс-лист</b></h5>
+            <div>
+              ${renderPriceList(tutor)}
+            </div>
+          </div>
+        </section>
+      </details>
     </article>
   `;
 }

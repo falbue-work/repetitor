@@ -77,15 +77,7 @@ article > header > nav {
    A) Карточка репетитора — #tutors-list
    ===================================================== */
 
-/* --- Аватар --- */
-/*#tutors-list > article > header > nav > figure {
-    position: relative;
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-}*/
-
-#tutors-list > article > header img {
+article > header img {
     width: 64px;
     height: 64px;
     min-width: unset;
@@ -93,15 +85,15 @@ article > header > nav {
     object-fit: cover;
 }
 
-/* Колонка: имя / опыт / рейтинг / теги */
-#tutors-list > article > header > nav > div {
+article > header > nav > div {
+    /* Колонка: имя / опыт / рейтинг / теги */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: calc(var(--gap));
 }
 
-#tutors-list > article > header > nav > div > div {
+article > header > nav > div > div {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -116,7 +108,7 @@ h5.placeholder {
 }
 
 /* Миниатюра 180×120 */
-#tutors-list > article > section > div > figure {
+article > section > div > figure {
     position: relative;
     flex-shrink: 0;
     width: 180px;
@@ -125,11 +117,22 @@ h5.placeholder {
     cursor: pointer;
 }
 
-#tutors-list > article > section > header {
+article > section > header {
     margin-bottom: calc(var(--gap));
 }
 
-#tutors-list > article > section > div > figure img {
+article > section:has(figure) {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+}
+
+article > section div:has(> figure) {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+article > section > div > figure img {
     width: 180px;
     height: 120px;
     min-width: unset;
@@ -139,7 +142,7 @@ h5.placeholder {
 }
 
 /* Лайки — оверлей, левый верхний угол */
-#tutors-list > article > section > div > figure > span {
+article > section > div > figure > span {
     position: absolute;
     top: 6px;
     right: 6px;
@@ -154,7 +157,7 @@ h5.placeholder {
 }
 
 /* Кнопка play по центру (для видео) */
-#tutors-list > article > section > div > figure > i {
+article > section > div > figure > i {
     position: absolute;
     top: 60px; /* половина высоты img */
     left: 50%;
@@ -164,12 +167,12 @@ h5.placeholder {
     pointer-events: none;
 }
 
-#tutors-list > article > section > div > figure > figcaption {
+article > section > div > figure > figcaption {
     padding: calc(var(--gap) / 2) 0;
 }
 
 /* --- Подвал карточки --- */
-#tutors-list > article > footer {
+article > footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -181,25 +184,47 @@ h5.placeholder {
     margin-top: 0;
 }
 
-#tutors-list > article > footer > div {
+article > footer > div {
     display: flex;
     align-items: center;
     gap: var(--gap);
 }
 
-/* --- Ссылка "Подробнее" с разделителем --- */
-#tutors-list > article > a {
+article > {
     border-top: 1px solid var(--border-color);
     padding-top: var(--gap);
     color: var(--accent);
     font-weight: 500;
 }
 
-#tutors-list > article > a > div {
+article > a > div {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
+}
+
+article details > summary {
+    width: 100%;
+    justify-content: space-between;
+}
+
+article details[open] > summary > i.material-symbols-rounded {
+    rotate: 90deg;
+}
+
+article details > section {
+    position: static;
+    box-shadow: none;
+    width: 100%;
+    border-radius: 0;
+}
+
+article details > section nav {
+    padding: var(--padding);
+    background-color: var(--feta);
+    border-radius: var(--border-radius);
+    margin: var(--gap) 0;
 }
 
 /* =====================================================
