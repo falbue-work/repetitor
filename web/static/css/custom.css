@@ -1,0 +1,43 @@
+.link.header > nav {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: start;
+  gap: calc(var(--gap) * 2);
+}
+.link.header > nav > div {
+  display: flex;
+  flex-direction: column;
+}
+
+#tutor .tutor-card,
+#tutor .tutor-card > section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 4);
+}
+
+#tutor .tutor-card > header {
+  justify-content: space-between;
+}
+
+#tutor .tutor-card > header > div {
+  display: flex;
+  gap: calc(var(--gap) * 2);
+  align-items: start;
+}
+
+#tutor .tutor-card > header > nav {
+  width: auto;
+  flex: 0;
+  flex-wrap: nowrap;
+}
+
+#tutor .tutor-card > header > nav > button {
+  flex-direction: column;
+  padding: calc(var(--padding) / 2);
+  gap: calc(var(--gap) / 2);
+}
+#tutor .tutor-card > section > .column {
+  gap: calc(var(--gap) * 2);
+}

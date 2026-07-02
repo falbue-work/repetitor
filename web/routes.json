@@ -6,6 +6,11 @@
       "seo": {}
     },
     {
+      "path": "/tutor/{tutorId}",
+      "page": "tutor",
+      "seo": {}
+    },
+    {
       "path": "/knowledge/how-to-choose",
       "page": "useful/how_choose_tutor",
       "seo": {}

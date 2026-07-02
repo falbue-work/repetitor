@@ -28,7 +28,7 @@ class ConfigSettings(BaseSettings):
     )
 
     DATABASE_URL: str = Field(
-        default="postgresql://postgres:postgres@localhost:5432/auth_db",
+        default="postgresql://postgres:postgres@localhost:5432/repetitor",
         description="Путь к базе данных",
     )
 

@@ -70,26 +70,6 @@ section.block {
     height: auto;
 }
 
-section:has(> section:nth-child(2):last-child) {
-    display: flex;
-    gap: calc(var(--gap) * 4);
-    flex-wrap: wrap;
-}
-
-section:has(> section:nth-child(2):last-child) > section:nth-child(2) {
-    flex: 1;
-}
-
-section:has(> section:nth-child(2):last-child) > section:nth-child(1) {
-    flex: 3;
-}
-
-section:has(> section):not(:has(> header)) {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap);
-}
-
 section.center > header {
     display: flex;
     flex-direction: column;

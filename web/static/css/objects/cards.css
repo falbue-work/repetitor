@@ -49,6 +49,7 @@ section > article {
     flex-direction: column;
     gap: calc(var(--gap) * 4);
     margin: calc(var(--gap) * 4) 0;
+    box-shadow: none;
 }
 
 article {
@@ -88,9 +89,9 @@ article > section > section > div {
     border-radius: var(--border-radius);
 }
 
-/* =====================================================
-   A) Карточка репетитора — #tutors-list
-   ===================================================== */
+.card.tutor-profile > button {
+    width: 100%;
+}
 
 article > header img {
     width: 64px;

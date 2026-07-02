@@ -37,6 +37,9 @@ details > section > nav {
     padding-top: 0;
     align-items: start;
 }
+details > section > nav > a {
+    width: 100%;
+}
 
 details > section > header {
     background-color: var(--feta);

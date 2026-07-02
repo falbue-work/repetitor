@@ -8,14 +8,10 @@
     <main class="profile">
         <header>
             <a href="/">
-                <i class="material-symbols-rounded accent"
-                    >keyboard_arrow_left</i
-                >
+                <i class="material-symbols-rounded accent">keyboard_arrow_left</i>
                 <div>
                     <h3>Личный кабинет репетитора</h3>
-                    <h5 class="ghost">
-                        Привет, <i data-storage="user_first_name"></i>
-                    </h5>
+                    <h5 class="ghost">Привет, <i data-storage="user_first_name"></i></h5>
                 </div>
             </a>
             <button class="ghost red" onclick="logout()">
@@ -25,13 +21,9 @@
         </header>
         <section>
             <section>
-                <section class="card">
+                <section class="card tutor-profile">
                     <header>
-                        <img
-                            data-gravatar="user_email"
-                            alt="Аватар пользователя"
-                            width="60"
-                        />
+                        <img data-gravatar="user_email" alt="Аватар пользователя" width="60" />
                         <div>
                             <div class="flex">
                                 <h4><b data-storage="user_last_name"></b></h4>
@@ -40,31 +32,19 @@
                             <h4 class="ghost">
                                 <b data-storage="user_patronymic"></b>
                             </h4>
-                            <h5
-                                data-storage="user_tutor_profile.user_id"
-                                class="ghost"
-                            ></h5>
+                            <h5 data-storage="user_tutor_profile.user_id" class="ghost"></h5>
                         </div>
                     </header>
                     <section data-replaced="profile-info">
                         <div class="column">
                             <h5 data-storage="user_email" class="ghost">
-                                <i class="material-symbols-rounded accent"
-                                    >mail</i
-                                >
+                                <i class="material-symbols-rounded accent">mail</i>
                             </h5>
                             <h5 data-storage="user_phone" class="ghost">
-                                <i class="material-symbols-rounded accent"
-                                    >phone</i
-                                >
+                                <i class="material-symbols-rounded accent">phone</i>
                             </h5>
-                            <h5
-                                data-storage="user_telegram_username"
-                                class="ghost"
-                            >
-                                <i class="material-symbols-rounded accent"
-                                    >message</i
-                                >
+                            <h5 data-storage="user_telegram_username" class="ghost">
+                                <i class="material-symbols-rounded accent">message</i>
                             </h5>
                         </div>
                     </section>
@@ -76,7 +56,7 @@
 
                 <section class="card">
                     <h5 class="ghost">О себе</h5>
-                    <h5 data-storage="user_about_text" class="ghost"></h5>
+                    <h5 data-storage="tutor_about_text" class="ghost"></h5>
                 </section>
 
                 <section class="card">
@@ -86,10 +66,7 @@
                             <button class="link">Изменить</button>
                         </nav>
                     </header>
-                    <h5
-                        data-storage="user_tutor_profile.about_text"
-                        class="ghost"
-                    ></h5>
+                    <h5 data-storage="user_tutor_profile.about_text" class="ghost"></h5>
                 </section>
             </section>
 
@@ -98,9 +75,7 @@
                     <header>
                         <nav>
                             <h3>
-                                <i class="material-symbols-rounded accent"
-                                    >photo_library</i
-                                >
+                                <i class="material-symbols-rounded accent">photo_library</i>
                                 Примеры работ
                             </h3>
                         </nav>
@@ -108,34 +83,13 @@
                     </header>
 
                     <div data-upload-zone>
-                        <input
-                            type="file"
-                            id="media-file-input"
-                            accept="image/jpeg,image/png,image/webp,video/mp4"
-                            hidden
-                        />
+                        <input type="file" id="media-file-input" accept="image/jpeg,image/png,image/webp,video/mp4" hidden />
                         <i class="material-symbols-rounded">cloud_upload</i>
                         <h5>Перетащите файл или нажмите</h5>
-                        <h6 class="ghost">
-                            Фото (JPG, PNG) или видео (MP4) до 50 МБ
-                        </h6>
+                        <h6 class="ghost">Фото (JPG, PNG) или видео (MP4) до 50 МБ</h6>
                         <nav>
-                            <button
-                                type="button"
-                                class="ghost"
-                                data-media-type="photo"
-                            >
-                                <i class="material-symbols-rounded">photo</i
-                                >Фото
-                            </button>
-                            <button
-                                type="button"
-                                class="ghost"
-                                data-media-type="video"
-                            >
-                                <i class="material-symbols-rounded">videocam</i
-                                >Видео
-                            </button>
+                            <button type="button" class="ghost" data-media-type="photo"><i class="material-symbols-rounded">photo</i>Фото</button>
+                            <button type="button" class="ghost" data-media-type="video"><i class="material-symbols-rounded">videocam</i>Видео</button>
                         </nav>
                     </div>
 

@@ -1,189 +1,186 @@
 <head>
-    <script type="module" src="/static/js/api/user.js"></script>
+  <script type="module" src="/static/js/api/user.js"></script>
 </head>
 
 <body>
-    <header data-template="header"></header>
-    <main class="profile">
-        <header>
-            <a href="/">
-                <i class="material-symbols-rounded accent">keyboard_arrow_left</i>
-                <div>
-                    <h3>Личный кабинет</h3>
-                    <h5 class="ghost">Привет, <i data-storage="user_first_name"></i></h5>
-                </div>
-            </a>
-            <button class="ghost red" onclick="logout()">
-                <i class="material-symbols-rounded">logout</i>
-                Выйти
-            </button>
-        </header>
-        <section>
-            <section>
-                <section class="card">
-                    <div data-switcher>
-                        <img data-gravatar="user_email" alt="Аватар пользователя">
-                        <form data-replaced="profile-info">
-                            <h3 data-storage="user_first_name"></h3>
-                            <div class="column">
-                                <p data-storage="user_email">
-                                    <i class=" material-symbols-rounded accent">mail</i>
-                                </p>
-                                <p data-storage="user_phone">
-                                    <i class="material-symbols-rounded accent">phone</i>
-                                </p>
-                            </div>
-                            <button class="ghost" type="button" data-replaced="profile-edit">
-                                <i class="material-symbols-rounded">edit</i>
-                                Редактировать
-                            </button>
-                        </form>
-                        <form data-replaced="profile-edit" hidden>
-                            <div>
-                                <label for="first_name">Имя</label>
-                                <input type="text" id="first_name" name="first_name" placeholder="Имя"
-                                    data-storage="user_first_name">
-                            </div>
-                            <div>
-                                <label for="phone">Телефон</label>
-                                <input type="phone" id="phone" name="phone" data-storage="user_phone" ,
-                                    placeholder="+7 (___) ___-__-__">
-                            </div>
-                            <nav>
-                                <button type="submit"><i class="material-symbols-rounded">save</i>Сохранить</button>
-                                <button class="ghost material-symbols-rounded" type="button"
-                                    data-replaced="profile-info">close</button>
-                            </nav>
-                        </form>
-                    </div>
-                </section>
-
-                <section class="card">
-                    <h6>БЫСТРЫЕ ДЕЙСТВИЯ</h6>
-                    <a href="#">
-                        <div>
-                            <i class="material-symbols-rounded">search</i>
-                        </div>
-                        <div>
-                            <strong>Найти репетитора</strong>
-                            <span>Математика, физика, языки...</span>
-                        </div>
-                    </a>
-                    <a href="#">
-                        <div>
-                            <i class="material-symbols-rounded">menu_book</i>
-                        </div>
-                        <div>
-                            <strong>Мой репетитор</strong>
-                            <span>Белорус Егор Александрович</span>
-                        </div>
-                    </a>
-                </section>
-            </section>
-
-            <section>
-                <section class="card">
-                    <header>
-                        <nav>
-                            <h3>
-                                <i class="material-symbols-rounded accent">calendar_today</i>
-                                Ближайшие занятия
-                            </h3>
-                            <span>2</span>
-                        </nav>
-                        <hr>
-                    </header>
-
-                    <article>
-                        <div>
-                            <strong>17:00</strong>
-                            <span>60мин</span>
-                        </div>
-                        <div>
-                            <strong>Белорус Егор А.</strong>
-                            <p>
-                                <i class="material-symbols-rounded">menu_book</i>
-                                Математика
-                                <i class="material-symbols-rounded">calendar_today</i>
-                                Вт, 11 июня
-                            </p>
-                        </div>
-                        <strong>2 500 ₽</strong>
-                    </article>
-
-                    <article>
-                        <div>
-                            <strong>16:00</strong>
-                            <span>90мин</span>
-                        </div>
-                        <div>
-                            <strong>Смирнова А. В.</strong>
-                            <span>Пробное</span>
-                            <p>
-                                <i class="material-symbols-rounded">menu_book</i>
-                                Физика
-                                <i class="material-symbols-rounded">calendar_today</i>
-                                Чт, 13 июня
-                            </p>
-                        </div>
-                        <strong>Бесплатно</strong>
-                    </article>
-                </section>
-
-                <section class="card">
-                    <header>
-                        <nav>
-                            <h3>
-                                <i class="material-symbols-rounded accent">star</i>
-                                Рекомендуемые репетиторы
-                            </h3>
-                            <a href="#" class="link">Все →</a>
-                        </nav>
-                        <hr>
-                    </header>
-
-                    <article>
-                        <div>
-                            <span>Б</span>
-                        </div>
-                        <div>
-                            <strong>Белорус Егор А.</strong>
-                            <p>
-                                <i class="material-symbols-rounded">location_on</i>
-                                Математика, Физика
-                            </p>
-                        </div>
-                        <div>
-                            <p>
-                                <i class="material-symbols-rounded">star</i>
-                                4.9 (127)
-                            </p>
-                            <strong>2 500 ₽/урок</strong>
-                        </div>
-                    </article>
-
-                    <article>
-                        <div>
-                            <span>С</span>
-                        </div>
-                        <div>
-                            <strong>Смирнова А. В.</strong>
-                            <p>
-                                <i class="material-symbols-rounded">location_on</i>
-                                Физика
-                            </p>
-                        </div>
-                        <div>
-                            <p>
-                                <i class="material-symbols-rounded">star</i>
-                                4.8 (84)
-                            </p>
-                            <strong>2 800 ₽/урок</strong>
-                        </div>
-                    </article>
-                </section>
-            </section>
+  <header data-template="header"></header>
+  <main class="profile">
+    <header>
+      <a href="/">
+        <i class="material-symbols-rounded accent">keyboard_arrow_left</i>
+        <div>
+          <h3>Личный кабинет</h3>
+          <h5 class="ghost">Привет, <i data-storage="user_first_name"></i></h5>
+        </div>
+      </a>
+      <button class="ghost red" onclick="logout()">
+        <i class="material-symbols-rounded">logout</i>
+        Выйти
+      </button>
+    </header>
+    <section>
+      <section>
+        <section class="card">
+          <div data-switcher>
+            <img data-gravatar="user_email" alt="Аватар пользователя" />
+            <form data-replaced="profile-info">
+              <h3 data-storage="user_first_name"></h3>
+              <div class="column">
+                <p data-storage="user_email">
+                  <i class="material-symbols-rounded accent">mail</i>
+                </p>
+                <p data-storage="user_phone">
+                  <i class="material-symbols-rounded accent">phone</i>
+                </p>
+              </div>
+              <button class="ghost" data-replaced="profile-edit">
+                <i class="material-symbols-rounded">edit</i>
+                Редактировать
+              </button>
+            </form>
+            <form data-replaced="profile-edit" hidden>
+              <div>
+                <label for="first_name">Имя</label>
+                <input type="text" id="first_name" name="first_name" placeholder="Имя" data-storage="user_first_name" />
+              </div>
+              <div>
+                <label for="phone">Телефон</label>
+                <input type="phone" id="phone" name="phone" data-storage="user_phone" , placeholder="+7 (___) ___-__-__" />
+              </div>
+              <nav>
+                <button type="submit"><i class="material-symbols-rounded">save</i>Сохранить</button>
+                <button class="ghost material-symbols-rounded" type="button" data-replaced="profile-info">close</button>
+              </nav>
+            </form>
+          </div>
         </section>
-    </main>
-    <footer data-template="footer"></footer>
+
+        <section class="card">
+          <h6>БЫСТРЫЕ ДЕЙСТВИЯ</h6>
+          <a href="#">
+            <div>
+              <i class="material-symbols-rounded">search</i>
+            </div>
+            <div>
+              <strong>Найти репетитора</strong>
+              <span>Математика, физика, языки...</span>
+            </div>
+          </a>
+          <a href="#">
+            <div>
+              <i class="material-symbols-rounded">menu_book</i>
+            </div>
+            <div>
+              <strong>Мой репетитор</strong>
+              <span>Белорус Егор Александрович</span>
+            </div>
+          </a>
+        </section>
+      </section>
+
+      <section>
+        <section class="card">
+          <header>
+            <nav>
+              <h3>
+                <i class="material-symbols-rounded accent">calendar_today</i>
+                Ближайшие занятия
+              </h3>
+              <span>2</span>
+            </nav>
+            <hr />
+          </header>
+
+          <article>
+            <div>
+              <strong>17:00</strong>
+              <span>60мин</span>
+            </div>
+            <div>
+              <strong>Белорус Егор А.</strong>
+              <p>
+                <i class="material-symbols-rounded">menu_book</i>
+                Математика
+                <i class="material-symbols-rounded">calendar_today</i>
+                Вт, 11 июня
+              </p>
+            </div>
+            <strong>2 500 ₽</strong>
+          </article>
+
+          <article>
+            <div>
+              <strong>16:00</strong>
+              <span>90мин</span>
+            </div>
+            <div>
+              <strong>Смирнова А. В.</strong>
+              <span>Пробное</span>
+              <p>
+                <i class="material-symbols-rounded">menu_book</i>
+                Физика
+                <i class="material-symbols-rounded">calendar_today</i>
+                Чт, 13 июня
+              </p>
+            </div>
+            <strong>Бесплатно</strong>
+          </article>
+        </section>
+
+        <section class="card">
+          <header>
+            <nav>
+              <h3>
+                <i class="material-symbols-rounded accent">star</i>
+                Рекомендуемые репетиторы
+              </h3>
+              <a href="#" class="link">Все →</a>
+            </nav>
+            <hr />
+          </header>
+
+          <article>
+            <div>
+              <span>Б</span>
+            </div>
+            <div>
+              <strong>Белорус Егор А.</strong>
+              <p>
+                <i class="material-symbols-rounded">location_on</i>
+                Математика, Физика
+              </p>
+            </div>
+            <div>
+              <p>
+                <i class="material-symbols-rounded">star</i>
+                4.9 (127)
+              </p>
+              <strong>2 500 ₽/урок</strong>
+            </div>
+          </article>
+
+          <article>
+            <div>
+              <span>С</span>
+            </div>
+            <div>
+              <strong>Смирнова А. В.</strong>
+              <p>
+                <i class="material-symbols-rounded">location_on</i>
+                Физика
+              </p>
+            </div>
+            <div>
+              <p>
+                <i class="material-symbols-rounded">star</i>
+                4.8 (84)
+              </p>
+              <strong>2 800 ₽/урок</strong>
+            </div>
+          </article>
+        </section>
+      </section>
+    </section>
+  </main>
+  <footer data-template="footer"></footer>
 </body>

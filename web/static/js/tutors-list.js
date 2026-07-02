@@ -2,79 +2,73 @@ import api from "./api/clients.js";
 import notification from "/cdn/js/notification.js";
 import { spa } from "/cdn/js/utils/spa.js";
 
-const URL =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1"
-    ? "http://localhost:8000"
-    : "https://api.repetitor.my";
+const URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://localhost:8000" : "https://api.repetitor.my";
 
 const experienceMap = {
-  less_than_year: "Меньше года",
-  one_three_years: "1–3 года",
-  three_five_years: "3–5 лет",
-  five_ten_years: "5–10 лет",
-  ten_plus_years: "Более 10 лет",
+    less_than_year: "Меньше года",
+    one_three_years: "1–3 года",
+    three_five_years: "3–5 лет",
+    five_ten_years: "5–10 лет",
+    ten_plus_years: "Более 10 лет",
 };
 
 const lessonTypes = {
-  lesson: "Урок",
-  ega: "ЕГЭ",
-  trial: "Пробный Урок",
+    lesson: "Урок",
+    ega: "ЕГЭ",
+    trial: "Пробный Урок",
 };
 
 function renderPriceList(tutor) {
-  let html = "";
-  const subjects = tutor.subjects || [];
-  for (const subject of subjects) {
-    for (const service of subject.services) {
-      const lessonType = service.service_type;
-      const lessonTypeLabel = lessonTypes[lessonType] || lessonType;
-      let price = service.price;
-      if (price === 0) {
-        price = "Бесплатно";
-      }
-      const lessonTime = service.duration_minutes;
-      let lessonTimeDisplay;
-      if (typeof lessonTime === "number") {
-        lessonTimeDisplay = lessonTime + " мин";
-      } else {
-        lessonTimeDisplay = lessonTime;
-      }
-      html += `
+    let html = "";
+    const subjects = tutor.subjects || [];
+    for (const subject of subjects) {
+        for (const service of subject.services) {
+            const lessonType = service.service_type;
+            const lessonTypeLabel = lessonTypes[lessonType] || lessonType;
+            let price = service.price;
+            if (price === 0) {
+                price = "Бесплатно";
+            }
+            const lessonTime = service.duration_minutes;
+            let lessonTimeDisplay;
+            if (typeof lessonTime === "number") {
+                lessonTimeDisplay = lessonTime + " мин";
+            } else {
+                lessonTimeDisplay = lessonTime;
+            }
+            html += `
         <nav>
           <h5 class="ghost">${lessonTypeLabel} ${lessonTime} ${subject.category_name}</h5>
           <h5><b>${price}</b></h5>
         </nav>
         `;
+        }
     }
-  }
-  return html;
+    return html;
 }
 
 function renderStars(rating) {
-  const full = Math.min(5, Math.max(0, Math.round(rating)));
-  return "★".repeat(full) + "☆".repeat(5 - full);
+    const full = Math.min(5, Math.max(0, Math.round(rating)));
+    return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
 function renderTutorCard(tutor) {
-  const firstName = tutor.user?.first_name || "";
-  const lastName = tutor.user?.last_name || "";
-  const patronymic = tutor.user?.patronymic || "";
-  const fullName = [lastName, firstName, patronymic].filter(Boolean).join(" ");
+    const firstName = tutor.user?.first_name || "";
+    const lastName = tutor.user?.last_name || "";
+    const patronymic = tutor.user?.patronymic || "";
+    const fullName = [lastName, firstName, patronymic].filter(Boolean).join(" ");
 
-  const avatarUrl =
-    tutor.avatar_url ||
-    `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName + "+" + lastName)}&background=b9f8cf&color=00a63e&size=64&bold=true`;
+    const avatarUrl = tutor.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName + "+" + lastName)}&background=b9f8cf&color=00a63e&size=64&bold=true`;
 
-  const subjects = (tutor.subjects || [])
-    .slice(0, 3)
-    .map((s) => `<h5 class="placeholder">${s.category_name}</h4>`)
-    .join("");
+    const subjects = (tutor.subjects || [])
+        .slice(0, 3)
+        .map((s) => `<h5 class="placeholder">${s.category_name}</h4>`)
+        .join("");
 
-  const mediaItems = (tutor.media || []).slice(0, 8);
-  const mediaSection =
-    mediaItems.length > 0
-      ? `
+    const mediaItems = (tutor.media || []).slice(0, 8);
+    const mediaSection =
+        mediaItems.length > 0
+            ? `
       <section>
         <header>
           <nav>
@@ -84,8 +78,8 @@ function renderTutorCard(tutor) {
         </header>
         <div>
           ${mediaItems
-            .map(
-              (m) => `
+              .map(
+                  (m) => `
             <figure>
               <img src="${URL}${m.url}" alt="${m.title}" loading="lazy">
               ${m.type === "video" ? '<i class="material-symbols-rounded">play_circle</i>' : ""}
@@ -95,15 +89,15 @@ function renderTutorCard(tutor) {
               </figcaption>
             </figure>
           `,
-            )
-            .join("")}
+              )
+              .join("")}
         </div>
       </section>`
-      : "";
+            : "";
 
-  return `
+    return `
     <article>
-      <header>
+      <a class="link header" href="/tutor/${tutor.id}">
         <nav>
           <figure>
             <img src="${avatarUrl}" alt="Аватар ${fullName}">
@@ -124,7 +118,7 @@ function renderTutorCard(tutor) {
           <i class="material-symbols-rounded">thumb_up</i>
           ${tutor.recommendations_count ?? 0}
         </button>
-      </header>
+      </a>
 
       ${mediaSection}
 
@@ -166,18 +160,15 @@ function renderTutorCard(tutor) {
 }
 
 async function getTutors() {
-  const container = document.getElementById("tutors-list");
-  try {
-    const tutors = await api.get("/tutors/");
-    if (!tutors) throw new Error("Нет данных");
-    container.innerHTML = tutors.map(renderTutorCard).join("");
-  } catch (error) {
-    console.error(error);
-    notification(
-      error.message || "Не удалось загрузить список репетиторов",
-      "error",
-    );
-  }
+    const container = document.getElementById("tutors-list");
+    try {
+        const tutors = await api.get("/tutors/");
+        if (!tutors) throw new Error("Нет данных");
+        container.innerHTML = tutors.map(renderTutorCard).join("");
+    } catch (error) {
+        console.error(error);
+        notification(error.message || "Не удалось загрузить список репетиторов", "error");
+    }
 }
 
 spa(getTutors);

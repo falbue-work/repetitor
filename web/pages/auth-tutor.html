@@ -8,10 +8,7 @@
 
     <section>
         <header>
-            <a href="/" class="accent link"
-                ><i class="material-symbols-rounded accent">arrow_left_alt</i
-                >Вернуться на главную</a
-            >
+            <a href="/" class="accent link"><i class="material-symbols-rounded accent">arrow_left_alt</i>Вернуться на главную</a>
         </header>
 
         <section class="placeholder">
@@ -25,74 +22,40 @@
                 </div>
             </header>
             <nav>
-                <h5>
-                    <i class="material-symbols-rounded">star</i>Гибкий график
-                </h5>
-                <h5>
-                    <i class="material-symbols-rounded">school</i>Стабильный
-                    доход
-                </h5>
-                <h5>
-                    <i class="material-symbols-rounded">school</i>Тысячи
-                    учеников
-                </h5>
+                <h5><i class="material-symbols-rounded">star</i>Гибкий график</h5>
+                <h5><i class="material-symbols-rounded">school</i>Стабильный доход</h5>
+                <h5><i class="material-symbols-rounded">school</i>Тысячи учеников</h5>
             </nav>
         </section>
 
         <section class="card">
             <header>
-                <nav>
-                    <button data-replaced="login">Войти</button
-                    ><button class="active" data-replaced="register">
-                        Стать репетитором
-                    </button>
-                </nav>
+                <nav><button data-replaced="login">Войти</button><button class="active" data-replaced="register">Стать репетитором</button></nav>
             </header>
         </section>
 
-        <section
-            data-replaced="login"
-            id="auth-tutor"
-            hidden
-            style="width: 100%"
-        >
+        <section data-replaced="login" id="auth-tutor" hidden style="width: 100%">
             <form class="card">
                 <header>
                     <nav>
-                        <h3>
-                            <i class="material-symbols-rounded placeholder"
-                                >lock</i
-                            >Вход в кабинет
-                        </h3>
+                        <h3><i class="material-symbols-rounded placeholder">lock</i>Вход в кабинет</h3>
                     </nav>
                 </header>
                 <section>
                     <div>
                         <label for="email">Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="example@mail.com"
-                            required
-                        />
+                        <input type="email" id="email" placeholder="example@mail.com" required />
                     </div>
                     <div>
                         <label for="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="••••••••"
-                            required
-                        />
+                        <input type="password" id="password" placeholder="••••••••" required />
                     </div>
                 </section>
                 <a href="" class="link">
                     <h5>Забыли пароль?</h5>
                 </a>
             </form>
-            <button type="submit" class="accent" onclick="handleLogin(event)">
-                <i class="material-symbols-rounded">login</i> Войти
-            </button>
+            <button type="submit" class="accent" onclick="handleLogin(event)"><i class="material-symbols-rounded">login</i> Войти</button>
         </section>
 
         <section data-replaced="register">
@@ -109,39 +72,23 @@
             <form class="card">
                 <header>
                     <nav>
-                        <h3>
-                            <i class="material-symbols-rounded placeholder blue"
-                                >person</i
-                            >ФИО
-                        </h3>
+                        <h3><i class="material-symbols-rounded placeholder blue">person</i>ФИО</h3>
                         <h6 class="ghost">*обязательно</h6>
                     </nav>
                 </header>
                 <section>
                     <div>
                         <label for="">Фамилия</label>
-                        <input
-                            name="last_name"
-                            type="text"
-                            placeholder="Иванов"
-                        />
+                        <input name="last_name" type="text" placeholder="Иванов" />
                     </div>
                     <div>
                         <div>
                             <label for="">Имя</label>
-                            <input
-                                name="first_name"
-                                type="text"
-                                placeholder="Иван"
-                            />
+                            <input name="first_name" type="text" placeholder="Иван" />
                         </div>
                         <div>
                             <label for="">Отчество</label>
-                            <input
-                                name="patronymic"
-                                type="text"
-                                placeholder="Иванович"
-                            />
+                            <input name="patronymic" type="text" placeholder="Иванович" />
                         </div>
                     </div>
                 </section>
@@ -150,41 +97,22 @@
             <form class="card">
                 <header>
                     <nav>
-                        <h3>
-                            <i class="material-symbols-rounded placeholder"
-                                >phone</i
-                            >Контакты
-                        </h3>
+                        <h3><i class="material-symbols-rounded placeholder">phone</i>Контакты</h3>
                     </nav>
                 </header>
                 <section>
                     <div>
                         <label for="">Email</label>
-                        <input
-                            type="email"
-                            placeholder="example@mail.com"
-                            name="email"
-                            required
-                        />
+                        <input type="email" placeholder="example@mail.com" name="email" required />
                     </div>
                     <div>
                         <div>
                             <label for="">Телефон</label>
-                            <input
-                                type="tel"
-                                placeholder="+7 (999) 999-99-99"
-                                name="phone"
-                                required
-                            />
+                            <input type="tel" placeholder="+7 (999) 999-99-99" name="phone" required />
                         </div>
                         <div>
                             <label for="">Telegram</label>
-                            <input
-                                type="text"
-                                placeholder="@username"
-                                name="telegram"
-                                required
-                            />
+                            <input type="text" placeholder="@username" name="telegram" required />
                         </div>
                     </div>
                 </section>
@@ -193,12 +121,7 @@
             <form class="card">
                 <header>
                     <nav>
-                        <h3>
-                            <i
-                                class="material-symbols-rounded placeholder violet"
-                                >school</i
-                            >Стаж и статутс
-                        </h3>
+                        <h3><i class="material-symbols-rounded placeholder violet">school</i>Стаж и статутс</h3>
                     </nav>
                 </header>
                 <section>
@@ -206,45 +129,25 @@
                         <h4 for="">Опыт преподавания:</h4>
                         <div>
                             <label>
-                                <input
-                                    type="radio"
-                                    name="experience"
-                                    value="less_than_year"
-                                />
+                                <input type="radio" name="experience" value="less_than_year" />
                                 <span>Менее 1 года</span>
                             </label>
 
                             <label>
-                                <input
-                                    type="radio"
-                                    name="experience"
-                                    value="one_three_years"
-                                />
+                                <input type="radio" name="experience" value="one_three_years" />
                                 <span>1-3 года</span>
                             </label>
 
                             <label>
-                                <input
-                                    type="radio"
-                                    name="experience"
-                                    value="three_five_years"
-                                />
+                                <input type="radio" name="experience" value="three_five_years" />
                                 <span>3-5 лет</span>
                             </label>
                             <label>
-                                <input
-                                    type="radio"
-                                    name="experience"
-                                    value="five_ten_years"
-                                />
+                                <input type="radio" name="experience" value="five_ten_years" />
                                 <span>5-10 лет</span>
                             </label>
                             <label>
-                                <input
-                                    type="radio"
-                                    name="experience"
-                                    value="ten_plus_years"
-                                />
+                                <input type="radio" name="experience" value="ten_plus_years" />
                                 <span>Более 10 лет</span>
                             </label>
                         </div>
@@ -253,11 +156,7 @@
                         <h4 for="">Статус:</h4>
                         <div>
                             <label>
-                                <input
-                                    type="radio"
-                                    name="status"
-                                    value="student"
-                                />
+                                <input type="radio" name="status" value="student" />
                                 <span
                                     >Студент
                                     <h6>Обучаюсь в вузе</h6></span
@@ -265,47 +164,29 @@
                             </label>
 
                             <label>
-                                <input
-                                    type="radio"
-                                    name="status"
-                                    value="graduate"
-                                />
+                                <input type="radio" name="status" value="graduate" />
                                 <span
                                     >Выпускник
-                                    <h6 class="ghost">
-                                        Закончил обучение в вузе
-                                    </h6></span
+                                    <h6 class="ghost">Закончил обучение в вузе</h6></span
                                 >
                             </label>
 
                             <label>
-                                <input
-                                    type="radio"
-                                    name="status"
-                                    value="school_teacher"
-                                />
+                                <input type="radio" name="status" value="school_teacher" />
                                 <span
                                     >Учитель школы
                                     <h6>Работаю в школе</h6></span
                                 >
                             </label>
                             <label>
-                                <input
-                                    type="radio"
-                                    name="status"
-                                    value="university_teacher"
-                                />
+                                <input type="radio" name="status" value="university_teacher" />
                                 <span
                                     >Преподаватель ВУЗа
                                     <h6>Перподаю в вузе</h6></span
                                 >
                             </label>
                             <label>
-                                <input
-                                    type="radio"
-                                    name="status"
-                                    value="private_specialist"
-                                />
+                                <input type="radio" name="status" value="private_specialist" />
                                 <span
                                     >Частный специалист
                                     <h6>Частная практика</h6></span
@@ -315,20 +196,11 @@
                     </div>
                     <div>
                         <label for="">Учебное заведение</label>
-                        <input
-                            type="text"
-                            id=""
-                            name="education_place"
-                            placeholder="Введите название учебного заведения"
-                        />
+                        <input type="text" id="" name="education_place" placeholder="Введите название учебного заведения" />
                     </div>
                     <div>
                         <label for="">О себе</label>
-                        <textarea
-                            id=""
-                            name="about_text"
-                            placeholder="Расскажите о себе и вашем опыте"
-                        ></textarea>
+                        <textarea id="" name="about_text" placeholder="Расскажите о себе и вашем опыте"></textarea>
                     </div>
                 </section>
             </form>
@@ -336,20 +208,12 @@
             <form class="card">
                 <header>
                     <nav>
-                        <h3>
-                            <i
-                                class="material-symbols-rounded placeholder yellow"
-                                >attach_money</i
-                            >Прайс по предметам
-                        </h3>
+                        <h3><i class="material-symbols-rounded placeholder yellow">attach_money</i>Прайс по предметам</h3>
                     </nav>
                 </header>
                 <section>
                     <div>
-                        <h4 for="">
-                            Выберите до 3 предметов - мы подтянем
-                            рекомендованные цены
-                        </h4>
+                        <h4 for="">Выберите до 3 предметов - мы подтянем рекомендованные цены</h4>
                         <div data-max-selected="3" id="subjects-container">
                             <span class="ghost">Загрузка предметов...</span>
                         </div>
@@ -360,26 +224,15 @@
             <form class="card">
                 <header>
                     <nav>
-                        <h3>
-                            <i class="material-symbols-rounded placeholder blue"
-                                >key</i
-                            >Придумайте пароль
-                        </h3>
+                        <h3><i class="material-symbols-rounded placeholder blue">key</i>Придумайте пароль</h3>
                     </nav>
                 </header>
                 <section>
-                    <input
-                        type="password"
-                        name="password"
-                        required
-                        placeholder="••••••"
-                    />
+                    <input type="password" name="password" required placeholder="••••••" />
                 </section>
             </form>
 
-            <button id="register-btn" type="submit" class="accent">
-                <i class="material-symbols-rounded">school</i> Создать анкету
-            </button>
+            <button id="register-btn" type="submit" class="accent"><i class="material-symbols-rounded">school</i> Создать анкету</button>
         </section>
     </section>
 

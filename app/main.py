@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,7 +31,7 @@ app = FastAPI(
     title="repetitor.my",
     description="Поиск репетиторов онлайн",
     version="1.0.0",
-    docs_url=None,
+    docs_url="/swagger",
     redoc_url=None,
 )
 
