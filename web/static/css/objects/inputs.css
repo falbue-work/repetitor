@@ -1,145 +1,149 @@
 form label,
 form section h4 {
-    font-size: var(--h5);
-    color: var(--text-secondary);
+  font-size: var(--h5);
+  color: var(--text-secondary);
 }
 
 input,
 textarea,
 select {
-    border-radius: calc(var(--border-radius) / 2);
-    padding: 10px 20px;
-    background-color: var(--white);
-    color: var(--text-color);
-    border: 2px solid var(--border-color);
-    font-size: var(--h4);
-    box-sizing: border-box;
-    transition: 150ms ease;
-    width: auto;
+  border-radius: calc(var(--border-radius) / 2);
+  padding: 10px 20px;
+  background-color: var(--white);
+  color: var(--text-color);
+  border: 2px solid var(--border-color);
+  font-size: var(--h4);
+  box-sizing: border-box;
+  transition: 150ms ease;
+  width: auto;
 }
 
 input:focus,
 textarea:focus {
-    outline: none;
-    border-color: var(--green-haze);
+  outline: none;
+  border-color: var(--green-haze);
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: var(--text-secondary);
-    font-size: var(--h5);
-    font-weight: 450;
+  color: var(--text-secondary);
+  font-size: var(--h5);
+  font-weight: 450;
 }
 
 label:has(> input[type="radio"]),
 label:has(> input[type="checkbox"]) {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 label > input[type="radio"],
 label > input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 label:has(> input[type="radio"]),
 label:has(> input[type="checkbox"]) {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 label > input[type="radio"],
 label > input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 label > input[type="radio"] + span,
 label > input[type="checkbox"] + span {
-    background-color: var(--white);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-    border-color: var(--border-color);
-    border-style: solid;
-    font-size: var(--h5);
-    font-weight: 700;
-    transition: all 0.15s ease-in-out;
-    user-select: none;
-    min-width: 32px;
-    min-height: 24px;
+  background-color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+  border-style: solid;
+  font-size: var(--h5);
+  font-weight: 700;
+  transition: all 0.15s ease-in-out;
+  user-select: none;
+  min-width: 32px;
+  min-height: 24px;
 }
 
 label > input[type="checkbox"] + span {
-    padding: calc(var(--padding) / 4) calc(var(--padding) / 3);
-    border-width: 1px;
-    border-radius: calc(var(--border-radius) / 2);
+  padding: calc(var(--padding) / 4) calc(var(--padding) / 3);
+  border-width: 1px;
+  border-radius: calc(var(--border-radius) / 2);
 }
 
 label > input[type="radio"] + span {
-    padding: calc(var(--padding) / 2) var(--padding);
-    border-width: 2px;
-    border-radius: var(--border-radius);
+  padding: calc(var(--padding) / 2) var(--padding);
+  border-width: 2px;
+  border-radius: var(--border-radius);
 }
 
 label:has(> input[type="radio"]) > span {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
 }
 
 label:has(> input[type="radio"]) > span > h6 {
-    color: var(--text-secondary);
+  color: var(--text-secondary);
 }
 
 label:hover input:not(:checked) + span {
-    border-color: var(--border-color-active);
-    color: var(--accent);
+  border-color: var(--border-color-active);
+  color: var(--accent);
 }
 
 label:has(> input[type="checkbox"]) input:checked + span {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--white);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+label:has(> input[type="checkbox"]) input:checked + span > * {
+  color: var(--white) !important;
 }
 
 label:has(> input[type="checkbox"]) input:checked + span > i {
-    color: var(--white);
+  color: var(--white);
 }
 label:has(> input[type="radio"]) input:checked + span {
-    background: var(--feta);
-    border-color: var(--accent);
-    color: var(--accent);
+  background: var(--feta);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 label:has(> input[type="checkbox"]:disabled) > span {
-    opacity: 0.5;
-    cursor: not-allowed;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Кнопка "Ещё" в конце списка */
 .filter-more-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    background-color: transparent;
-    color: #6b7c74;
-    border: 1px dashed #c2d1cb;
-    /* Пунктирная рамка */
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background-color: transparent;
+  color: #6b7c74;
+  border: 1px dashed #c2d1cb;
+  /* Пунктирная рамка */
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
 }
 
 .filter-more-btn:hover {
-    border-style: solid;
-    border-color: #6b7c74;
-    background-color: rgba(0, 0, 0, 0.02);
+  border-style: solid;
+  border-color: #6b7c74;
+  background-color: rgba(0, 0, 0, 0.02);
 }

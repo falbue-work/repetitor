@@ -41,3 +41,33 @@
 #tutor .tutor-card > section > .column {
   gap: calc(var(--gap) * 2);
 }
+
+#tutor #media img {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--border-radius);
+}
+
+#tutor #media div:has(img) {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) / 2);
+}
+
+#tutor #media {
+  display: flex;
+  overflow-x: auto;
+  margin-top: calc(var(--gap) * 2);
+  gap: calc(var(--gap) * 2);
+}
+
+#tutor #schedule header {
+  flex-direction: column;
+  align-items: start;
+  gap: calc(var(--gap) * 2);
+}
+#tutor #schedule .filter-item > span {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) / 2);
+}
