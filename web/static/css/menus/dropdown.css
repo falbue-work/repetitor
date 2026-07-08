@@ -54,3 +54,39 @@ details > summary i.material-symbols-rounded {
 details[open] > summary > h4 > i:nth-child(2) {
     rotate: 180deg;
 }
+
+section.center details {
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+    overflow: hidden;
+}
+
+section.center details > section {
+    position: static;
+    box-shadow: none;
+    width: 100%;
+    border-radius: 0;
+    padding: var(--padding);
+}
+
+section.center summary > h4 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+section.center summary {
+    padding: var(--padding);
+    transition: 0.3s ease;
+}
+
+section.center summary:hover {
+    background-color: var(--feta);
+}
+
+section.center details[open] > summary > h4 > i {
+    rotate: 180deg;
+}

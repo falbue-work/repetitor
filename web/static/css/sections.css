@@ -69,6 +69,19 @@ section.block {
     padding: var(--padding);
     height: auto;
 }
+/* Центрированные секции */
+section.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: calc(var(--gap) * 4) 0;
+}
+
+section.center > div {
+    align-items: center;
+    justify-content: center;
+}
 
 section.center > header {
     display: flex;
@@ -76,7 +89,32 @@ section.center > header {
     align-items: center;
     gap: var(--gap);
     width: 100%;
+    max-width: 576px;
+    text-align: center;
 }
+
+section.center:has(details) > div {
+    width: 100%;
+    gap: calc(var(--gap) * 2);
+    display: flex;
+    flex-direction: column;
+}
+
+section.center article {
+    flex: 1 1 430px;
+    min-width: 250px;
+    display: flex;
+    flex-direction: row;
+    gap: calc(var(--gap) * 2);
+    max-width: 430px;
+    align-items: start;
+}
+
+section.center:has(article) > div {
+    align-items: stretch !important;
+}
+
+/*  */
 
 section.placeholder {
     display: flex;

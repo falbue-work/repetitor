@@ -1,111 +1,111 @@
 .link.header > nav {
-  display: flex;
-  flex-direction: row;
-  align-items: start;
-  justify-content: start;
-  gap: calc(var(--gap) * 2);
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: start;
+    gap: calc(var(--gap) * 2);
 }
 .link.header > nav > div {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 #tutor .tutor-card,
 #tutor .tutor-card > section {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--gap) * 4);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) * 4);
 }
 
 #tutor .tutor-card > header {
-  justify-content: space-between;
+    justify-content: space-between;
 }
 
 #tutor .tutor-card > header > div {
-  display: flex;
-  gap: calc(var(--gap) * 2);
-  align-items: start;
+    display: flex;
+    gap: calc(var(--gap) * 2);
+    align-items: start;
 }
 
 #tutor .tutor-card > header > nav {
-  width: auto;
-  flex: 0;
-  flex-wrap: nowrap;
+    width: auto;
+    flex: 0;
+    flex-wrap: nowrap;
 }
 
 #tutor .tutor-card > header > nav > button {
-  flex-direction: column;
-  padding: calc(var(--padding) / 2);
-  gap: calc(var(--gap) / 2);
+    flex-direction: column;
+    padding: calc(var(--padding) / 2);
+    gap: calc(var(--gap) / 2);
 }
 #tutor .tutor-card > section > .column {
-  gap: calc(var(--gap) * 2);
+    gap: calc(var(--gap) * 2);
 }
 
 #tutor #media img {
-  width: 200px;
-  height: 200px;
-  border-radius: var(--border-radius);
+    width: 200px;
+    height: 200px;
+    border-radius: var(--border-radius);
 }
 
 #tutor #media div:has(img) {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--gap) / 2);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) / 2);
 }
 
 #tutor #media {
-  display: flex;
-  overflow-x: auto;
-  margin-top: calc(var(--gap) * 2);
-  gap: calc(var(--gap) * 2);
+    display: flex;
+    overflow-x: auto;
+    margin-top: calc(var(--gap) * 2);
+    gap: calc(var(--gap) * 2);
 }
 
 #tutor #schedule header {
-  flex-direction: column;
-  align-items: start;
-  gap: calc(var(--gap) * 2);
+    flex-direction: column;
+    align-items: start;
+    gap: calc(var(--gap) * 2);
 }
 #tutor #schedule .filter-item > span {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--gap) / 2);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) / 2);
 }
 
 .schedule-grid > div {
-  display: flex;
-  gap: calc(var(--gap));
-  padding: calc(var(--gap) / 2);
+    display: flex;
+    gap: calc(var(--gap));
+    padding: calc(var(--gap) / 2);
 }
 
 .schedule-grid > div > div:first-child {
-  width: 100px;
+    width: 100px;
 }
 
 .schedule-grid > div > div:last-child {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(16, 1fr);
-  gap: calc(var(--gap) / 2);
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: calc(var(--gap) / 2);
 }
 .schedule-grid .day-body {
-  grid-template-columns: repeat(32, 1fr) !important;
+    grid-template-columns: repeat(32, 1fr) !important;
 }
 
 .schedule-grid .time-slot {
-  background-color: var(--feta);
-  padding: calc(var(--padding) / 2);
-  border-radius: calc(var(--border-radius) / 2);
-  height: 40px;
+    background-color: var(--feta);
+    padding: calc(var(--padding) / 2);
+    border-radius: calc(var(--border-radius) / 2);
+    height: 40px;
 }
 
 .time-slot.booked {
-  background-color: var(--accent);
-  filter: hue-rotate(220deg);
+    background-color: var(--accent);
+    filter: hue-rotate(220deg);
 }
 .time-slot.unavailable {
-  background-color: var(--white);
+    background-color: var(--white);
 }
 .time-slot.selected {
-  background-color: var(--accent);
+    background-color: var(--accent);
 }
