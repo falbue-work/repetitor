@@ -55,9 +55,9 @@
     --padding: 16px;
     --active-shadow: 0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
 
-    --h1: clamp(2rem, 8vw, 2.5rem);
-    --h2: clamp(1.125rem, 5vw, 2rem);
-    --h3: clamp(1.125rem, 4.5vw, 1.5rem);
+    --h1: clamp(1.75rem, 8vw, 2.25rem);
+    --h2: clamp(0.875rem, 5vw, 1.75rem);
+    --h3: clamp(0.875rem, 4.5vw, 1.25rem);
     --h4: clamp(1rem, 4vw, 1rem);
     --h5: clamp(0.875rem, 3vw, 0.875rem);
     --h6: clamp(0.65rem, 2.5vw, 0.65rem);

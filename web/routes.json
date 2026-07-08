@@ -1,19 +1,54 @@
 {
-  "routes": [
-    {
-      "path": "/auth/tutor",
-      "page": "auth-tutor",
-      "seo": {}
-    },
-    {
-      "path": "/tutor/{tutorId}",
-      "page": "tutor",
-      "seo": {}
-    },
-    {
-      "path": "/knowledge/how-to-choose",
-      "page": "useful/how_choose_tutor",
-      "seo": {}
-    }
-  ]
+    "routes": [
+        {
+            "path": "/auth/tutor",
+            "page": "auth-tutor",
+            "seo": {}
+        },
+        {
+            "path": "/tutor/{tutorId}",
+            "page": "tutor",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/how-to-choose",
+            "page": "knowledge/how_choose_tutor",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/online",
+            "page": "knowledge/online",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/motivation",
+            "page": "knowledge/motivation",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/parents",
+            "page": "knowledge/parents",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/faq",
+            "page": "knowledge/faq",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/methods",
+            "page": "knowledge/methods",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/glossary",
+            "page": "knowledge/glossary",
+            "seo": {}
+        },
+        {
+            "path": "/knowledge/schedule",
+            "page": "knowledge/schedule",
+            "seo": {}
+        }
+    ]
 }

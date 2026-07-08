@@ -9,12 +9,3 @@ html > body {
     background: var(--scandal-gradient);
     gap: 60px;
 }
-
-body > main {
-    margin: 0 auto;
-    width: 100%;
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--gap) * 4);
-}

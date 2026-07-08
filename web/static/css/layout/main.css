@@ -1,6 +1,19 @@
-main>header {
+body > main {
+    margin: 0 auto;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) * 4);
+}
+
+main > header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
+}
+
+body > main:has(> article) {
+    min-height: 0;
 }
