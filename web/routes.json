@@ -2,52 +2,52 @@
     "routes": [
         {
             "path": "/auth/tutor",
-            "page": "auth-tutor",
+            "page": "auth-tutor.html",
             "seo": {}
         },
         {
             "path": "/tutor/{tutorId}",
-            "page": "tutor",
+            "page": "tutor.html",
             "seo": {}
         },
         {
             "path": "/knowledge/how-to-choose",
-            "page": "knowledge/how_choose_tutor",
+            "page": "knowledge/how_choose_tutor.html",
             "seo": {}
         },
         {
             "path": "/knowledge/online",
-            "page": "knowledge/online",
+            "page": "knowledge/online.html",
             "seo": {}
         },
         {
             "path": "/knowledge/motivation",
-            "page": "knowledge/motivation",
+            "page": "knowledge/motivation.html",
             "seo": {}
         },
         {
             "path": "/knowledge/parents",
-            "page": "knowledge/parents",
+            "page": "knowledge/parents.html",
             "seo": {}
         },
         {
             "path": "/knowledge/faq",
-            "page": "knowledge/faq",
+            "page": "knowledge/faq.html",
             "seo": {}
         },
         {
             "path": "/knowledge/methods",
-            "page": "knowledge/methods",
+            "page": "knowledge/methods.html",
             "seo": {}
         },
         {
             "path": "/knowledge/glossary",
-            "page": "knowledge/glossary",
+            "page": "knowledge/glossary.html",
             "seo": {}
         },
         {
             "path": "/knowledge/schedule",
-            "page": "knowledge/schedule",
+            "page": "knowledge/schedule.html",
             "seo": {}
         }
     ]

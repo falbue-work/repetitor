@@ -11,6 +11,7 @@ log = log_setup("DATABASE")
 def ensure_database_exists():
     """Создает базу данных, если она не существует"""
     parsed = urlparse(config.DATABASE_URL)
+    print(f"Проверка существования базы данных {config.DATABASE_URL}...")
 
     auth = ""
     if parsed.username:

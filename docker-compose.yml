@@ -12,6 +12,23 @@ services:
       - "127.0.0.1:5432:5432"
     networks:
       - db-net
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: myapp
+    ports:
+      - "2100:2100"
+      - "2103:2103"
+    volumes:
+      - ./app:/app/app
+      - ./web:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/sites-available/default
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - db-net
 
 networks:
   db-net:
