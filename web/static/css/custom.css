@@ -71,3 +71,41 @@
   flex-direction: column;
   gap: calc(var(--gap) / 2);
 }
+
+.schedule-grid > div {
+  display: flex;
+  gap: calc(var(--gap));
+  padding: calc(var(--gap) / 2);
+}
+
+.schedule-grid > div > div:first-child {
+  width: 100px;
+}
+
+.schedule-grid > div > div:last-child {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: calc(var(--gap) / 2);
+}
+.schedule-grid .day-body {
+  grid-template-columns: repeat(32, 1fr) !important;
+}
+
+.schedule-grid .time-slot {
+  background-color: var(--feta);
+  padding: calc(var(--padding) / 2);
+  border-radius: calc(var(--border-radius) / 2);
+  height: 40px;
+}
+
+.time-slot.booked {
+  background-color: var(--accent);
+  filter: hue-rotate(220deg);
+}
+.time-slot.unavailable {
+  background-color: var(--white);
+}
+.time-slot.selected {
+  background-color: var(--accent);
+}

@@ -74,31 +74,96 @@
 
     <article id="schedule">
       <header>
-        <h3><i class="material-symbols-rounded placeholder">calendar_today</i><b>Онлайн запись на занятия</b></h3>
-        <div>
-          <label class="filter-item">
-            <input type="radio" name="lesson" value="free" />
-            <span
-              ><h5>Пробное</h5>
-              <h6 class="ghost"><b>1 ячейка - 30 мин</b></h6>
+        <h3>
+          <i class="material-symbols-rounded placeholder">calendar_today</i>
+          <b>Онлайн запись на занятия</b>
+        </h3>
+        <div id="filter-type">
+          <label>
+            <input type="radio" name="lesson" value="free" checked />
+            <span>
+              <h5>Пробное</h5>
+              <h6>1 ячейка - 30 мин</h6>
             </span>
           </label>
-          <label class="filter-item">
+          <label>
             <input type="radio" name="lesson" value="60" />
-            <span
-              ><h5>60 мин</h5>
-              <h6 class="ghost"><b>2 ячейки</b></h6>
+            <span>
+              <h5>60 мин</h5>
+              <h6>2 ячейки</h6>
             </span>
           </label>
-          <label class="filter-item">
+          <label>
             <input type="radio" name="lesson" value="90" />
-            <span
-              ><h5>90 мин</h5>
-              <h6 class="ghost"><b>3 ячейки</b></h6>
+            <span>
+              <h5>90 мин</h5>
+              <h6>3 ячейки</h6>
             </span>
           </label>
         </div>
+        <nav>
+          <button class="ghost active" data-week="current">Текущая неделя</button>
+          <button class="ghost" data-week="next">Следующая неделя</button>
+        </nav>
+        <div>
+          <h5 class="ghost" id="weekInfo">06.07 - 12.07.2026</h5>
+          <h5 class="ghost">Доступные слоты на 7 дней · каждая ячейка = 30 мин</h5>
+        </div>
       </header>
+
+      <div class="schedule-grid" id="scheduleGrid"></div>
+      <!-- Selected slot info -->
+      <div class="selected-info" id="selectedInfo"></div>
+
+      <!-- Summary -->
+      <div class="summary" id="summary" style="display: none">
+        <div class="summary-left">
+          <h4 id="summaryTitle">Выбранное время</h4>
+          <p id="summaryDetails"></p>
+        </div>
+        <div class="summary-price" id="summaryPrice">0 ₽</div>
+      </div>
+
+      <button class="book-button" id="bookButton" disabled>Забронировать</button>
+
+      <!-- Booking Modal -->
+      <div class="modal" id="bookingModal" hidden>
+        <div class="modal-content">
+          <button class="modal-close" id="closeModal">&times;</button>
+          <h3>Форма бронирования</h3>
+
+          <div class="error-message" id="errorMessage"></div>
+          <div class="success-message" id="successMessage"></div>
+
+          <form id="bookingForm">
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" placeholder="Введите имя" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Номер телефона</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email (опционально)</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label>Срочность занятия: <span id="urgencyValue">5/10</span></label>
+              <input type="range" id="urgency" name="urgency" min="1" max="10" value="5" class="urgency-slider" />
+              <div class="urgency-labels">
+                <span>Не срочно</span>
+                <span>Очень срочно</span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-button">Подтвердить бронирование</button>
+          </form>
+        </div>
+      </div>
     </article>
   </main>
   <footer data-template="footer"></footer>
