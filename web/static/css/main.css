@@ -1,6 +1,7 @@
 @import url("layout/body.css");
 @import url("layout/header.css");
 @import url("layout/main.css");
+@import url("menus/dropdown.css");
 @import url("layout/footer.css");
 @import url("layout/tablets.css");
 @import url("sections.css");
@@ -10,7 +11,6 @@
 @import url("objects/inputs.css");
 @import url("objects/cards.css");
 @import url("forms.css");
-@import url("menus/dropdown.css");
 @import url("custom.css");
 
 :root,

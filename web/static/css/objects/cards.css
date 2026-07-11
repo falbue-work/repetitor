@@ -324,3 +324,37 @@ article details > section nav {
     flex-direction: column;
     gap: calc(var(--gap) / 2);
 }
+
+article.ads {
+    background: var(--scandal);
+    box-shadow: var(--shadow);
+    gap: calc(var(--gap) / 2);
+}
+
+article.ads > header > nav {
+    gap: calc(var(--gap) / 2);
+    align-items: center;
+    justify-content: space-between;
+}
+article.ads > header > nav > button.close {
+    padding: calc(var(--gap) / 2);
+    border-radius: var(--border-radius);
+    background: var(--white);
+    border: none;
+    box-shadow: var(--shadow);
+}
+article.ads > header > nav > button.close > i {
+    font-size: var(--h5) !important;
+    color: var(--text-secondary);
+}
+
+article.ads #ads-title .placeholder {
+    background: var(--scandal);
+    color: var(--accent) !important;
+    padding: calc(var(--padding) / 6) calc(var(--padding) / 2);
+    border-radius: var(--border-radius);
+    font-size: var(--h6);
+    filter: hue-rotate(250deg);
+    font-weight: 800;
+    text-transform: uppercase;
+}

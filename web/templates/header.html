@@ -2,20 +2,29 @@
     <section>
         <div class="flex">
             <div>
-                <span class="material-symbols-rounded accent">location_on</span>
-                <h4>Москва</h4>
+                <details>
+                    <summary>
+                        <h4>
+                            <i class="material-symbols-rounded accent">location_on</i><span id="current-city-text">Загрузка...</span
+                            ><i class="material-symbols-rounded accent">expand_more</i>
+                        </h4>
+                    </summary>
+                    <section>
+                        <nav id="cities"></nav>
+                    </section>
+                </details>
             </div>
             <hr class="vertical" />
             <div>
                 <span class="material-symbols-rounded active">location_on</span>
-                <h5 class="ghost">ул. Академика Королёва, д. 12, оф. 304</h5>
+                <h5 class="ghost" id="address">ул. Академика Королёва, д. 12, оф. 304</h5>
             </div>
         </div>
         <div class="flex">
             <span class="material-symbols-rounded ghost">headphones</span>
             <div class="column">
                 <h6 class="ghost">Техподдержка</h6>
-                <h5><b>+7 (495) 123-45-67</b></h5>
+                <h5><b id="phone">+7 (495) 123-45-67</b></h5>
             </div>
         </div>
     </section>
