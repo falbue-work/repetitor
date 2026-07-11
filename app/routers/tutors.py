@@ -146,6 +146,10 @@ async def search_tutors(
     category_id: int | None = Query(None, description="ID предмета"),
     grade_id: int | None = Query(None, description="ID класса"),
     query: str | None = Query(None, description="Поиск по ФИО"),
+    limit: int = Query(
+        20, ge=1, le=100, description="Количество репетиторов на странице"
+    ),
+    offset: int = Query(0, ge=0, description="Смещение для пагинации"),
     session: AsyncSession = Depends(get_async_session),
 ):
     stmt = select(Tutors).options(*TUTOR_FULL_OPTIONS)
@@ -174,6 +178,9 @@ async def search_tutors(
         Tutors.rating.desc(),
         Tutors.created_at.desc(),
     ).distinct()
+
+    # Добавляем пагинацию
+    stmt = stmt.offset(offset).limit(limit)
 
     result = await session.execute(stmt)
     tutors = result.unique().scalars().all()
