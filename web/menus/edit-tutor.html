@@ -1,0 +1,28 @@
+<header>
+    <h3><b>Редактировать профиль</b></h3>
+</header>
+<section>
+    <form id="edit-tutor-form" data-action="update-tutor">
+        <label for="lastname">Фамилия</label>
+        <input type="text" id="lastname" name="lastname" data-storage="user_last_name" required />
+
+        <label for="firstname">Имя</label>
+        <input type="text" id="firstname" name="firstname" data-storage="user_first_name" required />
+
+        <label for="patronymic">Отчество</label>
+        <input type="text" id="patronymic" name="patronymic" data-storage="user_patronymic" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" data-storage="user_email" required />
+
+        <label for="phone">Телефон</label>
+        <input type="text" id="phone" name="phone" data-storage="user_phone" required />
+
+        <label for="telegram">Telegram</label>
+        <input type="text" id="telegram" name="telegram" data-storage="user_telegram_username" required />
+
+        <label for="about">О себе</label>
+        <textarea id="about" name="about" data-storage="tutor_about_text" required></textarea>
+        <button type="submit"><i class="material-symbols-rounded">save</i>Сохранить изменения</button>
+    </form>
+</section>

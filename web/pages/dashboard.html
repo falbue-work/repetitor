@@ -48,7 +48,7 @@
                             </h5>
                         </div>
                     </section>
-                    <button class="ghost">
+                    <button class="ghost" data-menu="edit-tutor">
                         <i class="material-symbols-rounded">edit</i>
                         Редактировать профиль
                     </button>
@@ -63,10 +63,64 @@
                     <header>
                         <nav>
                             <h5 class="ghost">Прайс - лист</h5>
-                            <button class="link">Изменить</button>
+                            <button class="link"><h5>Изменить</h5></button>
                         </nav>
                     </header>
-                    <h5 data-storage="user_tutor_profile.about_text" class="ghost"></h5>
+                    <section id="tutor-prices">
+                        <div>
+                            <header>
+                                <h5><i class="material-symbols-rounded">book</i><span id="price-name">Предмет</span></h5>
+                            </header>
+                            <section>
+                                <div>
+                                    <select name="type-lesson">
+                                        <option value="Урок">Урок</option>
+                                        <option value="Пробный урок">Пробный урок</option>
+                                        <option value="Подготовка к ЕГЭ (курс)">Подготовка к ЕГЭ (курс)</option>
+                                        <option value="Подготовка к ОГЭ (курс)">Подготовка к ОГЭ (курс)</option>
+                                    </select>
+                                    <div>
+                                        <select name="time-lesson">
+                                            <option value="30 мин">30 мин</option>
+                                            <option value="60 мин">60 мин</option>
+                                            <option value="90 мин">90 мин</option>
+                                        </select>
+                                        <input type="number" min="1" placeholder="Кол-во занятий" data-lessons-field="1-0" hidden />
+                                    </div>
+                                    <input type="number" data-price-field="1-0" placeholder="1000" min="0" />
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="card">
+                    <header>
+                        <h5 class="ghost">С какими классами работаю</h5>
+                        <h6 class="ghost">Выберите классы - они будут показаны ученикам при поиске</h6>
+                    </header>
+                    <section id="grade-selection">
+                        <div>
+                            <header>
+                                <h5><i class="material-symbols-rounded">book</i><span id="subject">Предмет</span></h5>
+                            </header>
+                            <div>
+                                <label><input type="checkbox" name="grade" value="1" /><span>1</span></label>
+                                <label><input type="checkbox" name="grade" value="2" /><span>2</span></label>
+                                <label><input type="checkbox" name="grade" value="3" /><span>3</span></label>
+                                <label><input type="checkbox" name="grade" value="4" /><span>4</span></label>
+                                <label><input type="checkbox" name="grade" value="5" /><span>5</span></label>
+                                <label><input type="checkbox" name="grade" value="6" /><span>6</span></label>
+                                <label><input type="checkbox" name="grade" value="7" /><span>7</span></label>
+                                <label><input type="checkbox" name="grade" value="8" /><span>8</span></label>
+                                <label><input type="checkbox" name="grade" value="9" /><span>9</span></label>
+                                <label><input type="checkbox" name="grade" value="10" /><span>10</span></label>
+                                <label><input type="checkbox" name="grade" value="11" /><span>11</span></label>
+                                <label><input type="checkbox" name="grade" value="ОГЭ" /><span>ОГЭ</span></label>
+                                <label><input type="checkbox" name="grade" value="ЕГЭ" /><span>ЕГЭ</span></label>
+                            </div>
+                        </div>
+                    </section>
                 </section>
             </section>
 
@@ -79,7 +133,6 @@
                                 Примеры работ
                             </h3>
                         </nav>
-                        <hr />
                     </header>
 
                     <div data-upload-zone>
@@ -94,6 +147,48 @@
                     </div>
 
                     <div id="media-grid"></div>
+                </section>
+                <section class="card">
+                    <header>
+                        <div>
+                            <h3 class="accent"><i class="material-symbols-rounded">calendar_today</i>Расписание доступности</h3>
+                            <h5 class="ghost">Нажмите на ячейку, чтобы закрыть / открыть слот (30 мин). Зелёный — свободно, серый — закрыто.</h5>
+                        </div>
+                        <h5 class="placeholder">0 записей</h5>
+                    </header>
+                </section>
+                <section class="card">
+                    <header>
+                        <h3><i class="accent material-symbols-rounded">person</i>Записи учеников</h3>
+                        <h5 class="placeholder">0 записей</h5>
+                    </header>
+                    <section id="schedules">
+                        <article>
+                            <header>
+                                <nav>
+                                    <div>
+                                        <div>
+                                            <h6 id="day-of-week">Пн</h6>
+                                            <h5 id="start-time">10:00</h5>
+                                        </div>
+                                        <div>
+                                            <h4 id="student-name"><b>Алексей Н.</b></h4>
+                                            <h6 id="time-week">Пн, 13</h6>
+                                        </div>
+                                    </div>
+                                    <h6 class="placeholder">Новая</h6>
+                                </nav>
+                            </header>
+                            <section>
+                                <h5><i class="material-symbols-rounded ghost">nest_clock_farsight_analog</i><span id="duration">10:00 - 10:00 + 1ч · 1 час</span></h5>
+                                <h5><i class="material-symbols-rounded ghost">phone</i><span id="phone">+7 (985) 123-45-67</span></h5>
+                            </section>
+                            <footer>
+                                <h5 class="ghost" id="duration-min">1 час</h5>
+                                <h4><b id="sh-price">0 ₽</b></h4>
+                            </footer>
+                        </article>
+                    </section>
                 </section>
             </section>
         </section>
